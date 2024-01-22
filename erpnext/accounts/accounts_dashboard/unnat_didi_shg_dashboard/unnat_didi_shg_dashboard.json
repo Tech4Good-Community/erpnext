@@ -1,0 +1,37 @@
+{
+ "cards": [
+  {
+   "card": "Total Unnat Didi(s)"
+  },
+  {
+   "card": "Recieved Amount from Unnat Didi"
+  },
+  {
+   "card": "Total Quantity Sold"
+  },
+  {
+   "card": "Sales invoice generated for Unnat Didi's"
+  }
+ ],
+ "charts": [
+  {
+   "width": "Half"
+  },
+  {
+   "chart": "Total Amount paid by Unnat didi",
+   "width": "Half"
+  }
+ ],
+ "creation": "2024-01-17 16:04:24.062776",
+ "dashboard_name": "Unnat Didi SHG Dashboard",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2024-01-17 16:44:54.103036",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Unnat Didi SHG Dashboard",
+ "owner": "Administrator"
+}
