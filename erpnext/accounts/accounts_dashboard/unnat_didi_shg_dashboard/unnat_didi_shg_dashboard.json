@@ -15,10 +15,27 @@
  ],
  "charts": [
   {
+   "chart": "Total Amount paid by Unnat didi",
    "width": "Half"
   },
   {
-   "chart": "Total Amount paid by Unnat didi",
+   "chart": "Unnat Didi details based on Income Sources",
+   "width": "Half"
+  },
+  {
+   "chart": "Average Monthly household income",
+   "width": "Half"
+  },
+  {
+   "chart": "Average Monthly Income of Unnat Didi",
+   "width": "Half"
+  },
+  {
+   "chart": "Unnat Didi details based on leadership",
+   "width": "Half"
+  },
+  {
+   "chart": "Education Details",
    "width": "Half"
   }
  ],
@@ -29,7 +46,7 @@
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
- "modified": "2024-01-17 16:44:54.103036",
+ "modified": "2024-01-29 14:11:31.785946",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Unnat Didi SHG Dashboard",
