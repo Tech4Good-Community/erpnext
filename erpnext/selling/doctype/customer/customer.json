@@ -18,16 +18,18 @@
   "customer_group",
   "block",
   "state",
-  "age",
   "column_break0",
   "territory",
   "gender",
   "lead_name",
   "opportunity_name",
   "account_manager",
+  "age",
   "image",
   "village",
   "shg_name",
+  "education",
+  "social_category",
   "defaults_tab",
   "default_currency",
   "default_bank_account",
@@ -54,7 +56,6 @@
   "column_break_45",
   "is_unnat_didi_working_as_a_master_trainer_in_our_programme",
   "customer_details",
-  "master_trainer",
   "dashboard_tab",
   "contact_and_address_tab",
   "address_contacts",
@@ -116,7 +117,7 @@
    "set_only_once": 1
   },
   {
-   "depends_on": "eval:doc.customer_type!='Company'",
+   "depends_on": "eval:doc.customer_type!='Company' && doc.customer_type != 'Unnat Didi SHG'",
    "fieldname": "salutation",
    "fieldtype": "Link",
    "label": "Salutation",
@@ -135,7 +136,7 @@
    "search_index": 1
   },
   {
-   "depends_on": "eval:doc.customer_type != 'Company'",
+   "depends_on": "eval:doc.customer_type != 'Company' && doc.customer_type != 'Unnat Didi SHG'",
    "fieldname": "gender",
    "fieldtype": "Link",
    "label": "Gender",
@@ -182,6 +183,7 @@
    "width": "50%"
   },
   {
+   "depends_on": "eval: doc.customer_type != 'Unnat Didi SHG'",
    "fieldname": "account_manager",
    "fieldtype": "Link",
    "label": "Account Manager",
@@ -199,6 +201,7 @@
    "search_index": 1
   },
   {
+   "depends_on": "doc.customer_type != 'Unnat Didi SHG'",
    "fieldname": "territory",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -633,8 +636,9 @@
   {
    "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
    "fieldname": "income_sources",
-   "fieldtype": "Data",
-   "label": "Income Sources"
+   "fieldtype": "Select",
+   "label": "Income Sources",
+   "options": "Agriculture\nAnimal Husbandry\nDaily Labour\nService/ employeed\nSelf Employed\nOthers"
   },
   {
    "default": "0",
@@ -646,20 +650,23 @@
   {
    "depends_on": "eval: doc.is_leader == true;",
    "fieldname": "leadership_position_held",
-   "fieldtype": "Data",
-   "label": "Leadership position held"
+   "fieldtype": "Select",
+   "label": "Leadership position held",
+   "options": "None\nSecretary-CLF\nSecretary-VO\nSecretary-SHG\nPresident- CLF\nPresident- VO\nPresident- SHG\nTreasurer- CLF\nTreasurer- VO\nTreasurer- SHG"
   },
   {
    "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
    "fieldname": "average_monthly_income_of_self",
-   "fieldtype": "Currency",
-   "label": "Average monthly income of self"
+   "fieldtype": "Select",
+   "label": "Average monthly income of self",
+   "options": "0\n< \u20b9500\n\u20b9500- \u20b91000\n\u20b91000- \u20b92500\n\u20b92500- \u20b95000\n> \u20b95000"
   },
   {
    "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
    "fieldname": "average_monthly_household_income",
-   "fieldtype": "Currency",
-   "label": "Average monthly household income"
+   "fieldtype": "Select",
+   "label": "Average monthly household income",
+   "options": "0\n< \u20b91000\n\u20b91000- \u20b93000\n\u20b93000- \u20b95000\n\u20b95000- \u20b910000\n> \u20b910000"
   },
   {
    "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
@@ -672,17 +679,21 @@
    "fieldname": "is_unnat_didi_working_as_a_master_trainer_in_our_programme",
    "fieldtype": "Select",
    "label": "Is Unnat didi working as a Master trainer in our programme?",
-   "options": "\nYes\nNo"
+   "options": "\nMaster Trainer"
   },
   {
-   "default": "Master Trainer",
-   "depends_on": "eval: doc.is_unnat_didi_working_as_a_master_trainer_in_our_programme == \"Yes\"",
-   "fieldname": "master_trainer",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Trainer",
-   "print_hide": 1,
-   "read_only": 1
+   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "fieldname": "education",
+   "fieldtype": "Select",
+   "label": "Education",
+   "options": "Primary\nSecondary (10th Pass)\nElementary (8th)\nUneducated\nHigher Secondary (12th Pass)\nGraduation\nGraduation & Above\nVocational Education"
+  },
+  {
+   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "fieldname": "social_category",
+   "fieldtype": "Select",
+   "label": "Social Category",
+   "options": "SC\nST\nOBC\nMinority\nGeneral\nOthers"
   }
  ],
  "icon": "fa fa-user",
@@ -696,7 +707,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-01-17 17:11:29.419143",
+ "modified": "2024-01-29 13:09:36.828699",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",

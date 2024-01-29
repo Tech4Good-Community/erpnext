@@ -39,8 +39,8 @@ class Customer(TransactionBase):
 		account_manager: DF.Link | None
 		accounts: DF.Table[PartyAccount]
 		age: DF.Int
-		average_monthly_household_income: DF.Currency
-		average_monthly_income_of_self: DF.Currency
+		average_monthly_household_income: DF.Literal["0", "< \u20b91000", "\u20b91000- \u20b93000", "\u20b93000- \u20b95000", "\u20b95000- \u20b910000", "> \u20b910000"]
+		average_monthly_income_of_self: DF.Literal["0", "< \u20b9500", "\u20b9500- \u20b91000", "\u20b91000- \u20b92500", "\u20b92500- \u20b95000", "> \u20b95000"]
 		block: DF.Data | None
 		companies: DF.Table[AllowedToTransactWith]
 		credit_limits: DF.Table[CustomerCreditLimit]
@@ -59,22 +59,22 @@ class Customer(TransactionBase):
 		default_sales_partner: DF.Link | None
 		disabled: DF.Check
 		dn_required: DF.Check
+		education: DF.Literal["Primary", "Secondary (10th Pass)", "Elementary (8th)", "Uneducated", "Higher Secondary (12th Pass)", "Graduation", "Graduation & Above", "Vocational Education"]
 		email_id: DF.ReadOnly | None
 		gender: DF.Link | None
 		image: DF.AttachImage | None
-		income_sources: DF.Data | None
+		income_sources: DF.Literal["Agriculture", "Animal Husbandry", "Daily Labour", "Service/ employeed", "Self Employed", "Others"]
 		industry: DF.Link | None
 		is_frozen: DF.Check
 		is_internal_customer: DF.Check
 		is_leader: DF.Check
-		is_unnat_didi_working_as_a_master_trainer_in_our_programme: DF.Literal["", "Yes", "No"]
+		is_unnat_didi_working_as_a_master_trainer_in_our_programme: DF.Literal["", "Master Trainer"]
 		language: DF.Link | None
 		lead_name: DF.Link | None
-		leadership_position_held: DF.Data | None
+		leadership_position_held: DF.Literal["None", "Secretary-CLF", "Secretary-VO", "Secretary-SHG", "President- CLF", "President- VO", "President- SHG", "Treasurer- CLF", "Treasurer- VO", "Treasurer- SHG"]
 		loyalty_program: DF.Link | None
 		loyalty_program_tier: DF.Data | None
 		market_segment: DF.Link | None
-		master_trainer: DF.Data | None
 		mobile_no: DF.ReadOnly | None
 		naming_series: DF.Literal["CUST-.YYYY.-"]
 		opportunity_name: DF.Link | None
@@ -86,6 +86,7 @@ class Customer(TransactionBase):
 		salutation: DF.Link | None
 		shg_name: DF.Data | None
 		so_required: DF.Check
+		social_category: DF.Literal["SC", "ST", "OBC", "Minority", "General", "Others"]
 		state: DF.Data | None
 		tax_category: DF.Link | None
 		tax_id: DF.Data | None
