@@ -1,0 +1,23 @@
+{
+ "creation": "2024-02-02 19:51:05.767882",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{\"from_date\":\"2024-01-02\",\"to_date\":\"2024-02-02\"}",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "label": "Average Additional Amount Made",
+ "modified": "2024-02-02 19:51:13.898453",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Average Additional Amount Made",
+ "owner": "Administrator",
+ "report_field": "additional_amount_made",
+ "report_function": "Average",
+ "report_name": "Post Sales Mean Self Income and Profit Report",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Report"
+}

@@ -2180,9 +2180,13 @@
    "group": "Reference",
    "link_doctype": "POS Invoice",
    "link_fieldname": "consolidated_invoice"
+  },
+  {
+   "link_doctype": "Post Sales Tracker",
+   "link_fieldname": "sales_invoice"
   }
  ],
- "modified": "2024-01-02 17:25:46.027523",
+ "modified": "2024-02-01 20:03:16.197238",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Sales Invoice",

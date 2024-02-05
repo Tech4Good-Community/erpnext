@@ -1,0 +1,23 @@
+{
+ "creation": "2024-02-01 21:15:04.684795",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{}",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "label": "Total Profit Made by Unnat Didi(s)",
+ "modified": "2024-02-01 21:15:04.684795",
+ "modified_by": "Administrator",
+ "module": "Selling",
+ "name": "Total Profit Made by Unnat Didi(s)",
+ "owner": "Administrator",
+ "report_field": "profit",
+ "report_function": "Sum",
+ "report_name": "Post Sales Report",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Report"
+}

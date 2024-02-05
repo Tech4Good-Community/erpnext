@@ -56,6 +56,8 @@
   "column_break_45",
   "is_unnat_didi_working_as_a_master_trainer_in_our_programme",
   "customer_details",
+  "mean_monthly_income",
+  "mean_monthly_household_income",
   "dashboard_tab",
   "contact_and_address_tab",
   "address_contacts",
@@ -694,6 +696,20 @@
    "fieldtype": "Select",
    "label": "Social Category",
    "options": "SC\nST\nOBC\nMinority\nGeneral\nOthers"
+  },
+  {
+   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "fieldname": "mean_monthly_income",
+   "fieldtype": "Select",
+   "label": "Mean Monthly Income",
+   "options": "0\n250\n750\n1750\n3750\n5000"
+  },
+  {
+   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "fieldname": "mean_monthly_household_income",
+   "fieldtype": "Select",
+   "label": "Mean Monthly Household Income",
+   "options": "0\n1000\n2000\n4000\n7500\n10000"
   }
  ],
  "icon": "fa fa-user",
@@ -707,7 +723,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-01-29 13:09:36.828699",
+ "modified": "2024-02-01 22:47:22.348544",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",

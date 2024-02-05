@@ -75,6 +75,8 @@ class Customer(TransactionBase):
 		loyalty_program: DF.Link | None
 		loyalty_program_tier: DF.Data | None
 		market_segment: DF.Link | None
+		mean_monthly_household_income: DF.Literal["0", "1000", "2000", "4000", "7500", "10000"]
+		mean_monthly_income: DF.Literal["0", "250", "750", "1750", "3750", "5000"]
 		mobile_no: DF.ReadOnly | None
 		naming_series: DF.Literal["CUST-.YYYY.-"]
 		opportunity_name: DF.Link | None

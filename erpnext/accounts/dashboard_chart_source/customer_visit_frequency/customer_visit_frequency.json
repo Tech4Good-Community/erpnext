@@ -1,0 +1,13 @@
+{
+ "creation": "2024-02-02 19:13:23.835967",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "modified": "2024-02-02 19:13:23.835967",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Customer Visit Frequency",
+ "owner": "Administrator",
+ "source_name": "Customer Visit Frequency",
+ "timeseries": 1
+}

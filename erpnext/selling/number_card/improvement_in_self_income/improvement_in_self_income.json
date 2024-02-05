@@ -1,0 +1,23 @@
+{
+ "creation": "2024-02-02 00:41:45.272053",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{\"from_date\":\"2024-01-02\",\"to_date\":\"2024-02-02\"}",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "label": "Improvement in Self Income",
+ "modified": "2024-02-02 00:41:45.272053",
+ "modified_by": "Administrator",
+ "module": "Selling",
+ "name": "Improvement in Self Income",
+ "owner": "Administrator",
+ "report_field": "improvement_in_self_income",
+ "report_function": "Sum",
+ "report_name": "Post Sales Mean Self Income and Profit Report",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Report"
+}

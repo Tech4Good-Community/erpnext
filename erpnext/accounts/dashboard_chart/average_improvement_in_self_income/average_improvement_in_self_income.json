@@ -1,0 +1,41 @@
+{
+ "aggregate_function_based_on": "percentage_of_profit_made",
+ "based_on": "",
+ "chart_name": "Average Improvement in Self Income",
+ "chart_type": "Group By",
+ "creation": "2024-02-02 10:09:14.705832",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Post Sales Tracker",
+ "dynamic_filters_json": "[]",
+ "filters_json": "{\"from_date\":\"2024-01-02\",\"to_date\":\"2024-02-02\"}",
+ "group_by_based_on": "customer_name",
+ "group_by_type": "Sum",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "last_synced_on": "2024-02-02 10:11:50.217022",
+ "modified": "2024-02-02 10:12:32.345075",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Average Improvement in Self Income",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "parent_document_type": "",
+ "report_name": "Post Sales Mean Self Income and Profit Report",
+ "roles": [],
+ "source": "",
+ "time_interval": "Yearly",
+ "timeseries": 0,
+ "timespan": "Last Year",
+ "type": "Percentage",
+ "use_report_chart": 0,
+ "value_based_on": "",
+ "x_field": "customer_name",
+ "y_axis": [
+  {
+   "color": "#4463F0",
+   "y_field": "improvement_in_self_income"
+  }
+ ]
+}
