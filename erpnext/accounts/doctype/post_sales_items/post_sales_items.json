@@ -9,10 +9,7 @@
   "item_code",
   "item_name",
   "quantity",
-  "quantity_sold",
-  "uom",
-  "rate",
-  "amount"
+  "uom"
  ],
  "fields": [
   {
@@ -39,30 +36,12 @@
    "fieldtype": "Link",
    "label": "UOM",
    "options": "UOM"
-  },
-  {
-   "fieldname": "rate",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Rate"
-  },
-  {
-   "fieldname": "amount",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Amount"
-  },
-  {
-   "fieldname": "quantity_sold",
-   "fieldtype": "Int",
-   "in_list_view": 1,
-   "label": "Quantity Sold"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-01-31 16:12:43.599386",
+ "modified": "2024-02-07 15:07:01.172021",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Post sales items",

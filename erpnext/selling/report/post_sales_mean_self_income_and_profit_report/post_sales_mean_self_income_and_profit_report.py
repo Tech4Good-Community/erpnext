@@ -75,7 +75,7 @@ def get_data(filters):
     return data
 
 def get_post_sales_data(customer, from_date, to_date):
-    return frappe.get_all(
+    post_sales_data = frappe.get_all(
         "Post Sales Tracker",
         filters={
             "customer_name": customer,
@@ -83,6 +83,10 @@ def get_post_sales_data(customer, from_date, to_date):
         },
         fields=["total_amount_paid", "total_sales_amount"]
     )
+    if post_sales_data != None:
+        return post_sales_data
+    else:
+        return False 
 
 def categorize_improvement(improvement_percentage):
     if 0 <= improvement_percentage <= 25:
