@@ -7,12 +7,13 @@ def execute(filters=None):
     from_date = filters.get("from_date")
     to_date = filters.get("to_date")
     state = filters.get("state")
+    block = filters.get("block")
 
     if customer:
         mean_monthly_income = get_mean_monthly_income(customer)
         columns, data = get_data_for_customer(customer, from_date, to_date, mean_monthly_income, state)
     else:
-        columns, data = get_overall_data(from_date, to_date, state)
+        columns, data = get_overall_data(from_date, to_date, state, block)
 
     # Sort data by the "date" field in ascending order
     data.sort(key=lambda x: x.get("date"))
@@ -26,7 +27,7 @@ def get_data_for_customer(customer, from_date=None, to_date=None, mean_monthly_i
     # Fetch customers in the specific state
     state_customers = frappe.get_all(
         "Customer",
-        filters={"state": state},
+        filters={"customer_name": customer, "state": state},
         fields=["name"]
     )
 
@@ -75,7 +76,7 @@ def get_data_for_customer(customer, from_date=None, to_date=None, mean_monthly_i
 
     return columns, data
 
-def get_overall_data(from_date=None, to_date=None, state=None):
+def get_overall_data(from_date=None, to_date=None, state=None, block = None):
     columns = get_columns()
     data = []
 
@@ -83,7 +84,7 @@ def get_overall_data(from_date=None, to_date=None, state=None):
     filters = {"docstatus": 1}
     if from_date and to_date:
         filters["posting_date"] = ["between", [from_date, to_date]]
-    if state:
+    if state :
         # Fetch customers in the specific state
         state_customers = frappe.get_all(
             "Customer",
@@ -91,7 +92,13 @@ def get_overall_data(from_date=None, to_date=None, state=None):
             fields=["name"]
         )
         filters["customer_name"] = ["in", [cust.name for cust in state_customers]]
-
+    if block :
+        state_customers = frappe.get_all(
+            "Customer",
+            filters = {"state": state, "block": block},
+            fields = ["name"]  
+        )
+        filters["customer_name"] = ["in", [cust.name for cust in state_customers]]
     sales_invoices = frappe.get_all(
         "Sales Invoice",
         filters=filters,

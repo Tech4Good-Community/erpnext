@@ -1,6 +1,6 @@
 {
  "based_on": "",
- "chart_name": "Average Monthly household income",
+ "chart_name": "Average Baseline household income",
  "chart_type": "Group By",
  "color": "#4463F0",
  "creation": "2024-01-29 13:28:21.603125",
@@ -18,7 +18,7 @@
  "modified": "2024-01-29 14:05:09.922529",
  "modified_by": "Administrator",
  "module": "Accounts",
- "name": "Average Monthly household income",
+ "name": "Average Baseline household income",
  "number_of_groups": 3,
  "owner": "Administrator",
  "parent_document_type": "",

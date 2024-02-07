@@ -20,6 +20,7 @@ frappe.query_reports["Post Sales Mean Self Income and Profit Report"] = {
 				"label": __("To Date"),
 				"fieldtype": "Date",
 				"default": frappe.datetime.get_today(),
-			}
+			},
+			
 	]
 };

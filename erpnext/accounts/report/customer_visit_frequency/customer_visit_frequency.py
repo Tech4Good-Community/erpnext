@@ -27,8 +27,9 @@ def execute(filters=None):
 
     columns = [
         {"fieldname": "customer", "label": _("Customer"), "fieldtype": "Link", "options": "Customer", "width": 120},
-        {"fieldname": "frequency", "label": _("Frequency (Days)"), "fieldtype": "Int", "width": 120},
+        {"fieldname": "frequency", "label": _("Days taken to visit again (Days)"), "fieldtype": "Int", "width": 150},
         {"fieldname": "frequency_status", "label": _("Frequency Status"), "fieldtype": "Data", "width": 180},
+        {"fieldname": "total_visits", "label": _("Total Visits"), "fieldtype": "Int", "width": 150}
         # Add other columns as needed
     ]
 
@@ -42,19 +43,19 @@ def get_customer_visit_frequency(customer, from_date, to_date):
         fields=["distinct posting_date"]
     )
 
-    print(f"Customer: {customer}, Invoices: {invoices}")
+    
 
     # Check if there are invoices for the customer
     if invoices:
         # If there is only one invoice, set the frequency as "Visited Only Once" and status as "Visited Once"
         if len(invoices) == 1:
-            return [{"customer": customer, "frequency": _("Visited Only Once"), "frequency_status": _("Visited Only Once")}]
+            return [{"customer": customer, "frquency": _("Visited Only Once"), "frequency_status": _("Visited Only Once"), "total_visits":len(invoices)}]
 
         # If there are exactly two invoices, set the frequency to the difference in the numerics and status as "Visited Twice"
         if len(invoices) == 2:
             numeric_values = get_numeric_values(invoices)
             frequency = numeric_values[0] - numeric_values[1]
-            return [{"customer": customer, "frequency": frequency, "frequency_status": _("Visited Only Twice")}]
+            return [{"customer": customer, "frequency": frequency, "frequency_status": _("Visited Only Twice"), "total_visits":len(invoices)}]
 
         # If there are more than two invoices, set the frequency status based on the number of intervals
         status = get_frequency_status(len(invoices))
@@ -70,10 +71,10 @@ def get_customer_visit_frequency(customer, from_date, to_date):
 
         # Calculate the average frequency based on the total days and number of intervals
         average_frequency = total_days / (len(numeric_values) - 1)
-        return [{"customer": customer, "frequency": average_frequency, "frequency_status": status}]
+        return [{"customer": customer, "frequency": average_frequency, "frequency_status": status, "total_visits":len(invoices)}]
 
     # If no invoices, categorize as "Inactive"
-    return [{"customer": customer, "frequency": _("Inactive"), "frequency_status": _("Inactive")}]
+    return [{"customer": customer, "frequency": _("Inactive"), "frequency_status": _("Inactive"), "total_visits":len(invoices)}]
 
 def get_frequency_status(count):
     # Set frequency status based on the number of intervals

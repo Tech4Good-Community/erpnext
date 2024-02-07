@@ -1,0 +1,54 @@
+{
+ "cards": [
+  {
+   "card": "Total Quantity Sold"
+  },
+  {
+   "card": "Total Uttam Didis"
+  },
+  {
+   "card": "Purchase Value by Uttam Didis"
+  },
+  {
+   "card": "Sales invoice generated for Uttam Didis"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Individual Contribution - Purchase Values by Uttam Didi",
+   "width": "Half"
+  },
+  {
+   "chart": "Average Baseline Monthly Income of didi joining the program",
+   "width": "Half"
+  },
+  {
+   "chart": "Average Baseline household income",
+   "width": "Half"
+  },
+  {
+   "chart": "Education Details",
+   "width": "Half"
+  },
+  {
+   "chart": "Uttam Didi details based on Income Sources",
+   "width": "Half"
+  },
+  {
+   "chart": "Uttam Didi details based on leadership",
+   "width": "Half"
+  }
+ ],
+ "creation": "2024-01-17 16:04:24.062776",
+ "dashboard_name": "Uttam Didi SHG Dashboard",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2024-02-07 14:00:01.336440",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Uttam Didi SHG Dashboard",
+ "owner": "Administrator"
+}

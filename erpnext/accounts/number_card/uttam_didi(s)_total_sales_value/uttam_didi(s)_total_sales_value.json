@@ -1,0 +1,23 @@
+{
+ "creation": "2024-02-07 12:18:21.683062",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{}",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "label": "Uttam Didi(s) Total Sales Value",
+ "modified": "2024-02-07 12:18:29.355027",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Uttam Didi(s) Total Sales Value",
+ "owner": "Administrator",
+ "report_field": "total_sales_amount",
+ "report_function": "Sum",
+ "report_name": "Post Sales Report",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Report"
+}
