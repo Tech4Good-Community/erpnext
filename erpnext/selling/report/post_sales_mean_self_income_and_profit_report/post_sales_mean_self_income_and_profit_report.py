@@ -27,10 +27,10 @@ def get_data(filters):
     to_date = filters.get("to_date") or nowdate()
 
     data = []
-    customers = frappe.get_all("Customer", filters={"disabled": 0})
+    customers = frappe.get_all("Customer", filters={"customer_group": "Unnat Didi SHG"})
 
     for customer in customers:
-        mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income")) or 0
+        mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income"))
         
         post_sales_data = get_post_sales_data(customer.name, from_date, to_date)
 
