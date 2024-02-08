@@ -98,7 +98,7 @@ def categorize_improvement(improvement_percentage):
     elif 76 <= improvement_percentage <= 100:
         return "76-100%"
     else:
-        return "Unknown"
+        return ">100%"
 
 def categorize_total_sales(total_sales_amount):
     if 0 <= total_sales_amount <= 2500:
