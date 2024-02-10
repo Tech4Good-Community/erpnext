@@ -157,7 +157,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-02-02 11:24:12.800684",
+ "modified": "2024-02-09 18:18:50.139344",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Tracker",
@@ -180,6 +180,6 @@
  ],
  "search_fields": "state",
  "sort_field": "modified",
- "sort_order": "DESC",
+ "sort_order": "ASC",
  "states": []
 }

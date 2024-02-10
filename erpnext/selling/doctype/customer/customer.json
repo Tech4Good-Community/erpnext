@@ -723,7 +723,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-02-01 22:47:22.348544",
+ "modified": "2024-02-09 18:17:49.921484",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",
@@ -804,7 +804,7 @@
  "search_fields": "customer_name,customer_group,territory, mobile_no,primary_address",
  "show_name_in_global_search": 1,
  "sort_field": "modified",
- "sort_order": "DESC",
+ "sort_order": "ASC",
  "states": [],
  "title_field": "customer_name",
  "track_changes": 1

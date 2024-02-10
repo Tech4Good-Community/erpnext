@@ -1,16 +1,16 @@
 {
  "cards": [
   {
-   "card": "Total Quantity Sold"
-  },
-  {
    "card": "Total Uttam Didis"
   },
   {
-   "card": "Purchase Value by Uttam Didis"
+   "card": "Total Villages Covered"
   },
   {
-   "card": "Sales invoice generated for Uttam Didis"
+   "card": "Total Master Trainers"
+  },
+  {
+   "card": "Purchase Value by Uttam Didis"
   }
  ],
  "charts": [
@@ -46,7 +46,7 @@
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
- "modified": "2024-02-07 14:00:01.336440",
+ "modified": "2024-02-09 18:07:53.584707",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Uttam Didi SHG Dashboard",
