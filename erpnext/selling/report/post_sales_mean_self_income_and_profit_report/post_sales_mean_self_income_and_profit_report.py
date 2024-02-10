@@ -25,9 +25,14 @@ def get_columns():
 def get_data(filters):
     from_date = filters.get("from_date") or nowdate()
     to_date = filters.get("to_date") or nowdate()
+    customer = filters.get("customer")
 
     data = []
-    customers = frappe.get_all("Customer", filters={"customer_group": "Unnat Didi SHG"})
+    if customer:
+        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Unnat Didi SHG"})
+    else:
+        # If the customer filter is not provided, fetch data for all customers
+        customers = frappe.get_all("Customer", filters={"customer_group": "Unnat Didi SHG"})
 
     for customer in customers:
         mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income"))

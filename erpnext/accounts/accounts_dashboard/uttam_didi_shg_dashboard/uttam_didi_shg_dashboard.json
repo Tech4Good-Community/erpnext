@@ -1,41 +1,7 @@
 {
- "cards": [
-  {
-   "card": "Total Uttam Didis"
-  },
-  {
-   "card": "Total Villages Covered"
-  },
-  {
-   "card": "Total Master Trainers"
-  },
-  {
-   "card": "Purchase Value by Uttam Didis"
-  }
- ],
+ "cards": [],
  "charts": [
   {
-   "chart": "Individual Contribution - Purchase Values by Uttam Didi",
-   "width": "Half"
-  },
-  {
-   "chart": "Average Baseline Monthly Income of didi joining the program",
-   "width": "Half"
-  },
-  {
-   "chart": "Average Baseline household income",
-   "width": "Half"
-  },
-  {
-   "chart": "Education Details",
-   "width": "Half"
-  },
-  {
-   "chart": "Uttam Didi details based on Income Sources",
-   "width": "Half"
-  },
-  {
-   "chart": "Uttam Didi details based on leadership",
    "width": "Half"
   }
  ],
@@ -46,7 +12,7 @@
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
- "modified": "2024-02-09 18:07:53.584707",
+ "modified": "2024-02-10 13:42:23.417998",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Uttam Didi SHG Dashboard",

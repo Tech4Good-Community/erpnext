@@ -27,7 +27,7 @@ def execute(filters=None):
 
     columns = [
         {"fieldname": "customer", "label": _("Customer"), "fieldtype": "Link", "options": "Customer", "width": 120},
-        {"fieldname": "frequency", "label": _("Days taken to visit again (Days)"), "fieldtype": "Int", "width": 150},
+        {"fieldname": "frequency", "label": _("Days since last visit"), "fieldtype": "Int", "width": 150},
         {"fieldname": "frequency_status", "label": _("Frequency Status"), "fieldtype": "Data", "width": 180},
         {"fieldname": "total_visits", "label": _("Total Visits"), "fieldtype": "Int", "width": 150}
         # Add other columns as needed
