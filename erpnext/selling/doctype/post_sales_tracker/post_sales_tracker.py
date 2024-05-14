@@ -20,7 +20,7 @@ class PostSalesTracker(Document):
 		change_profit_percentage: DF.Check
 		customer_group: DF.Data | None
 		customer_name: DF.Link | None
-		date: DF.Date | None
+		date: DF.Date
 		items: DF.Table[Postsalesitems]
 		payment_due_date: DF.Date | None
 		percentage_of_profit_made: DF.Percent

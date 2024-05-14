@@ -15,7 +15,6 @@ def execute(filters=None):
     else:
         columns, data = get_overall_data(from_date, to_date, state, block)
 
-    # Sort data by the "date" field in ascending order
     data.sort(key=lambda x: x.get("date"))
 
     return columns, data
@@ -56,7 +55,6 @@ def get_data_for_customer(customer, from_date=None, to_date=None, mean_monthly_i
         )
 
         if post_sales_data:
-            # Extract date and calculate profit using total_sales_amount from Post Sales Tracker
             date = post_sales_data[0].date
             total_sales_amount = post_sales_data[0].total_sales_amount
             profit = total_sales_amount - total_amount
@@ -150,10 +148,10 @@ def get_mean_monthly_income(customer):
 def get_columns():
     return [
         {"label": _("Posting Date"), "fieldname": "date", "fieldtype": "Date", "width": 120},
-        {"label": _("Sales Invoice"), "fieldname": "sales_invoice", "fieldtype": "Link", "options": "Sales Invoice", "width": 120},
-        {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Data", "width": 120},
-        {"label": _("Total Amount"), "fieldname": "total_amount", "fieldtype": "Currency", "width": 120},
-        {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 120},
-        {"label": _("Profit"), "fieldname": "profit", "fieldtype": "Currency", "width": 120},
+        {"label": _("Sales Invoice"), "fieldname": "sales_invoice", "fieldtype": "Link", "options": "Sales Invoice", "width": 150},
+        {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Data", "width": 150},
+        {"label": _("Total Amount"), "fieldname": "total_amount", "fieldtype": "Currency", "width": 150},
+        {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 150},
+        {"label": _("Profit"), "fieldname": "profit", "fieldtype": "Currency", "width": 150},
         #{"label": _("Mean Monthly Income"), "fieldname": "mean_monthly_income", "fieldtype": "Currency", "width": 120}
     ]

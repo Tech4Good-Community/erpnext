@@ -29,16 +29,15 @@ def get_data(filters):
 
     data = []
     if customer:
-        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Unnat Didi SHG"})
+        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Unnati Didi SHG"})
     else:
         # If the customer filter is not provided, fetch data for all customers
-        customers = frappe.get_all("Customer", filters={"customer_group": "Unnat Didi SHG"})
+        customers = frappe.get_all("Customer", filters={"customer_group": "Unnati Didi SHG"})
 
     for customer in customers:
         mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income"))
-        
         post_sales_data = get_post_sales_data(customer.name, from_date, to_date)
-
+        print(post_sales_data)
         if post_sales_data:
             total_amount_paid = sum(doc.total_amount_paid for doc in post_sales_data)
             total_count = len(post_sales_data)

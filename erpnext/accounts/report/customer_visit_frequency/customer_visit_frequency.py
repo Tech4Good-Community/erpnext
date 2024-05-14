@@ -8,8 +8,6 @@ def execute(filters=None):
     from_date = filters.get("from_date")
     to_date = filters.get("to_date")
 
-    print(f"From Date: {from_date}, To Date: {to_date}")
-
     if filters.get("customer"):
         data = get_customer_visit_frequency(filters["customer"], from_date, to_date)
     else:
@@ -17,9 +15,6 @@ def execute(filters=None):
         customers = frappe.get_all("Sales Invoice", filters={"posting_date": ["between", [from_date, to_date]]},
                                    distinct=True, fields=["customer"])
 
-        print(f"Distinct Customers: {customers}")
-
-        # Loop through each customer to gather information
         data = []
         for customer in customers:
             customer_data = get_customer_visit_frequency(customer.get("customer"), from_date, to_date)
@@ -69,7 +64,6 @@ def get_customer_visit_frequency(customer, from_date, to_date):
         # Calculate the total days between consecutive invoices
         total_days = sum([numeric_values[i + 1] - numeric_values[i] for i in range(len(numeric_values) - 1)])
 
-        # Calculate the average frequency based on the total days and number of intervals
         average_frequency = total_days / (len(numeric_values) - 1)
         return [{"customer": customer, "frequency": average_frequency, "frequency_status": status, "total_visits":len(invoices)}]
 
@@ -77,7 +71,6 @@ def get_customer_visit_frequency(customer, from_date, to_date):
     return [{"customer": customer, "frequency": _("Inactive"), "frequency_status": _("Inactive"), "total_visits":len(invoices)}]
 
 def get_frequency_status(count):
-    # Set frequency status based on the number of intervals
     if 2 <= count <= 5:
         return "2 to 5 days"
     elif count > 5 and count < 10:
@@ -86,7 +79,6 @@ def get_frequency_status(count):
         return _("Inactive")
 
 def get_numeric_values(invoices):
-    # Convert the list of invoices into numerics representing days from the start of the year
     start_of_year = datetime.datetime.strptime("2024-01-01", "%Y-%m-%d").date()
 
     numeric_values = [(invoice["posting_date"] - start_of_year).days for invoice in invoices]

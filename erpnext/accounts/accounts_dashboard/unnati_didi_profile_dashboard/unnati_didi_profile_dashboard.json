@@ -1,0 +1,57 @@
+{
+ "cards": [
+  {
+   "card": "Total Unnati Didis"
+  },
+  {
+   "card": "Total Villages Covered"
+  },
+  {
+   "card": "Total Master Trainers"
+  },
+  {
+   "card": "Purchase Value by Unnati Didis"
+  }
+ ],
+ "charts": [
+  {
+   "width": "Half"
+  },
+  {
+   "chart": "Individual Contribution - Purchase Values by Unnati Didi",
+   "width": "Half"
+  },
+  {
+   "chart": "Average Baseline Monthly Income of didi joining the program",
+   "width": "Half"
+  },
+  {
+   "chart": "Average Baseline household income",
+   "width": "Half"
+  },
+  {
+   "chart": "Education Details",
+   "width": "Half"
+  },
+  {
+   "chart": "Unnati Didi Details based on Income Sources",
+   "width": "Half"
+  },
+  {
+   "chart": "Unnati Didi Details based on Leadership",
+   "width": "Half"
+  }
+ ],
+ "creation": "2024-05-14 14:56:04.676783",
+ "dashboard_name": "Unnati Didi Profile Dashboard",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2024-05-14 15:45:07.871873",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Unnati Didi Profile Dashboard",
+ "owner": "Administrator"
+}
