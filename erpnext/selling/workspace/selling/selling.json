@@ -539,7 +539,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Selling",
-   "link_count": 8,
+   "link_count": 7,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -553,16 +553,6 @@
    "link_to": "Customer",
    "link_type": "DocType",
    "onboard": 1,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Unnat Didi",
-   "link_count": 0,
-   "link_to": "Unnat Didi Profile",
-   "link_type": "DocType",
-   "onboard": 0,
    "type": "Link"
   },
   {
@@ -632,7 +622,7 @@
    "type": "Link"
   }
  ],
- "modified": "2024-01-17 13:07:26.840509",
+ "modified": "2024-05-15 11:19:20.883489",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Selling",
