@@ -15,9 +15,6 @@
  ],
  "charts": [
   {
-   "width": "Half"
-  },
-  {
    "chart": "Individual Contribution - Purchase Values by Unnati Didi",
    "width": "Half"
   },
@@ -49,7 +46,7 @@
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
- "modified": "2024-05-14 15:45:07.871873",
+ "modified": "2024-05-15 10:43:59.724764",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Unnati Didi Profile Dashboard",

@@ -1,6 +1,15 @@
 {
- "charts": [],
- "content": "[{\"id\":\"sax3atVxwY\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">IMAGO Workspace</span>\",\"col\":12}},{\"id\":\"wpoahsuP-o\",\"type\":\"card\",\"data\":{\"card_name\":\"Point of Sale\",\"col\":4}},{\"id\":\"pPXLovPHRZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer and Sales Details\",\"col\":4}},{\"id\":\"0p9PZA6_iB\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock Details\",\"col\":4}},{\"id\":\"6O0dYBerMB\",\"type\":\"card\",\"data\":{\"card_name\":\"Post Sales Details\",\"col\":4}}]",
+ "charts": [
+  {
+   "chart_name": "Total Sales Value by Unnati Didis",
+   "label": "Total Sales Value by Unnati Didis"
+  },
+  {
+   "chart_name": "Individual Contribution - Purchase Values by Unnati Didi",
+   "label": "Individual Contribution - Purchase Values by Unnati Didi"
+  }
+ ],
+ "content": "[{\"id\":\"sax3atVxwY\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">IMAGO Workspace</span>\",\"col\":12}},{\"id\":\"wpoahsuP-o\",\"type\":\"card\",\"data\":{\"card_name\":\"Point of Sale\",\"col\":4}},{\"id\":\"pPXLovPHRZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer and Sales Details\",\"col\":4}},{\"id\":\"0p9PZA6_iB\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock Details\",\"col\":4}},{\"id\":\"6O0dYBerMB\",\"type\":\"card\",\"data\":{\"card_name\":\"Post Sales Details\",\"col\":4}},{\"id\":\"3rWIOC4p5H\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnati Didi Profile Dashboard\",\"col\":4}},{\"id\":\"rlwJlLLvQA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnati Didi Post Sales Dashboard\",\"col\":4}},{\"id\":\"asCgB5MOM6\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Total Sales Value by Unnati Didis\",\"col\":12}},{\"id\":\"pS_OoxVdqV\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Individual Contribution - Purchase Values by Unnati Didi\",\"col\":12}}]",
  "creation": "2024-05-14 13:51:47.476561",
  "custom_blocks": [],
  "docstatus": 0,
@@ -210,7 +219,7 @@
    "type": "Link"
   }
  ],
- "modified": "2024-05-14 14:53:44.105572",
+ "modified": "2024-05-15 10:46:27.881998",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "IMAGO Workspace",
@@ -221,6 +230,21 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 28.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Unnati Didi Profile Dashboard",
+   "link_to": "Unnati Didi Profile Dashboard",
+   "type": "Dashboard"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Unnati Didi Post Sales Dashboard",
+   "link_to": "Unnati Didi Post Sales Dashboard",
+   "type": "Dashboard"
+  }
+ ],
  "title": "IMAGO Workspace"
 }
