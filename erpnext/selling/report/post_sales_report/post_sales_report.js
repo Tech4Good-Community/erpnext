@@ -8,7 +8,7 @@ frappe.query_reports["Post Sales Report"] = {
             "get_query": function () {
                 return {
                     "filters": {
-                        "customer_group": "Unnat Didi SHG"
+                        "customer_group": "Unnati Didi SHG"
                     }
                 };
             }
