@@ -1,15 +1,15 @@
 {
  "charts": [
   {
-   "chart_name": "Total Sales Value by Unnati Didis",
-   "label": "Total Sales Value by Unnati Didis"
+   "chart_name": "Total Sales Value by Unnat Didis",
+   "label": "Total Sales Value by Unnat Didis"
   },
   {
-   "chart_name": "Individual Contribution - Purchase Values by Unnati Didi",
-   "label": "Individual Contribution - Purchase Values by Unnati Didi"
+   "chart_name": "Individual Contribution - Purchase Values by Unnat Didi",
+   "label": "Individual Contribution - Purchase Values by Unnat Didi"
   }
  ],
- "content": "[{\"id\":\"sax3atVxwY\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">IMAGO Workspace</span>\",\"col\":12}},{\"id\":\"wpoahsuP-o\",\"type\":\"card\",\"data\":{\"card_name\":\"Point of Sale\",\"col\":4}},{\"id\":\"pPXLovPHRZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer and Sales Details\",\"col\":4}},{\"id\":\"0p9PZA6_iB\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock Details\",\"col\":4}},{\"id\":\"6O0dYBerMB\",\"type\":\"card\",\"data\":{\"card_name\":\"Post Sales Details\",\"col\":4}},{\"id\":\"3rWIOC4p5H\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnati Didi Profile Dashboard\",\"col\":4}},{\"id\":\"rlwJlLLvQA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnati Didi Post Sales Dashboard\",\"col\":4}},{\"id\":\"asCgB5MOM6\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Total Sales Value by Unnati Didis\",\"col\":12}},{\"id\":\"pS_OoxVdqV\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Individual Contribution - Purchase Values by Unnati Didi\",\"col\":12}}]",
+ "content": "[{\"id\":\"sax3atVxwY\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">IMAGO Workspace</span>\",\"col\":12}},{\"id\":\"wpoahsuP-o\",\"type\":\"card\",\"data\":{\"card_name\":\"Point of Sale\",\"col\":4}},{\"id\":\"pPXLovPHRZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer and Sales Details\",\"col\":4}},{\"id\":\"0p9PZA6_iB\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock Details\",\"col\":4}},{\"id\":\"6O0dYBerMB\",\"type\":\"card\",\"data\":{\"card_name\":\"Post Sales Details\",\"col\":4}},{\"id\":\"Eo1NrVdn1s\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnat Didi Profile Dashboard\",\"col\":4}},{\"id\":\"q3n8SKCnVP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnat Didi Post Sales Dashboard\",\"col\":4}},{\"id\":\"yOoz1NUoAR\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Total Sales Value by Unnat Didis\",\"col\":12}},{\"id\":\"Ifh981_omv\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Individual Contribution - Purchase Values by Unnat Didi\",\"col\":12}}]",
  "creation": "2024-05-14 13:51:47.476561",
  "custom_blocks": [],
  "docstatus": 0,
@@ -118,6 +118,7 @@
    "link_to": "Sales Order Analysis",
    "link_type": "Report",
    "onboard": 0,
+   "report_ref_doctype": "Sales Order",
    "type": "Link"
   },
   {
@@ -157,6 +158,7 @@
    "link_to": "Stock Balance",
    "link_type": "Report",
    "onboard": 0,
+   "report_ref_doctype": "Stock Ledger Entry",
    "type": "Link"
   },
   {
@@ -196,6 +198,7 @@
    "link_to": "Post Sales Report",
    "link_type": "Report",
    "onboard": 0,
+   "report_ref_doctype": "Post Sales Tracker",
    "type": "Link"
   },
   {
@@ -206,6 +209,7 @@
    "link_to": "Post Sales Mean Self Income and Profit Report",
    "link_type": "Report",
    "onboard": 0,
+   "report_ref_doctype": "Post Sales Tracker",
    "type": "Link"
   },
   {
@@ -216,10 +220,11 @@
    "link_to": "Customer Visit Frequency",
    "link_type": "Report",
    "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
    "type": "Link"
   }
  ],
- "modified": "2024-05-15 10:46:27.881998",
+ "modified": "2024-08-16 18:22:54.740442",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "IMAGO Workspace",
@@ -234,15 +239,15 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Unnati Didi Profile Dashboard",
-   "link_to": "Unnati Didi Profile Dashboard",
+   "label": "Unnat Didi Profile Dashboard",
+   "link_to": "Unnat Didi Profile Dashboard",
    "type": "Dashboard"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Unnati Didi Post Sales Dashboard",
-   "link_to": "Unnati Didi Post Sales Dashboard",
+   "label": "Unnat Didi Post Sales Dashboard",
+   "link_to": "Unnat Didi Post Sales Dashboard",
    "type": "Dashboard"
   }
  ],
