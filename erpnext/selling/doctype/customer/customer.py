@@ -50,7 +50,7 @@ class Customer(TransactionBase):
 		customer_pos_id: DF.Data | None
 		customer_primary_address: DF.Link | None
 		customer_primary_contact: DF.Link | None
-		customer_type: DF.Literal["Company", "Individual", "Proprietorship", "Partnership", "Unnati Didi SHG"]
+		customer_type: DF.Literal["Company", "Individual", "Proprietorship", "Partnership", "Unnat Didi SHG"]
 		date_of_joining_the_programme: DF.Date | None
 		default_bank_account: DF.Link | None
 		default_commission_rate: DF.Float

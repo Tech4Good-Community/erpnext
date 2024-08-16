@@ -14,7 +14,7 @@ def get_columns():
         {"label": _("Total Amount Paid"), "fieldname": "total_amount_paid", "fieldtype": "Currency", "width": 120},
         {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 120},
         {"label": _("Overall Profit"), "fieldname": "overall_profit", "fieldtype": "Currency", "width": 120},
-        {"label": _("Unnati Impacted Monthly Income"), "fieldname": "unnati_impacted_monthly_income", "fieldtype": "Currency", "width": 120},
+        {"label": _("Unnat Impacted Monthly Income"), "fieldname": "unnat_impacted_monthly_income", "fieldtype": "Currency", "width": 120},
         {"label": _("Improvement in Self Income"), "fieldname": "improvement_in_self_income", "fieldtype": "Percent", "width": 120},
         {"label": _("Purchase Frequency Category"), "fieldname": "total_sales_category", "fieldtype": "Data", "width": 120},
         {"label": _("Improvement Category"), "fieldname": "improvement_category", "fieldtype": "Data", "width": 120},
@@ -29,10 +29,10 @@ def get_data(filters):
 
     data = []
     if customer:
-        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Unnati Didi SHG"})
+        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Unnat Didi SHG"})
     else:
         # If the customer filter is not provided, fetch data for all customers
-        customers = frappe.get_all("Customer", filters={"customer_group": "Unnati Didi SHG"})
+        customers = frappe.get_all("Customer", filters={"customer_group": "Unnat Didi SHG"})
 
     for customer in customers:
         mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income"))
@@ -67,7 +67,7 @@ def get_data(filters):
                 "total_amount_paid": total_amount_paid,
                 "total_sales_amount": total_sales_amount,
                 "overall_profit": overall_profit,
-                "unnati_impacted_monthly_income": additional_amount_made,
+                "unnat_impacted_monthly_income": additional_amount_made,
                 "improvement_in_self_income": improvement_in_self_income,
                 "improvement_category": improvement_category,
                 "total_sales_category": total_sales_category,
