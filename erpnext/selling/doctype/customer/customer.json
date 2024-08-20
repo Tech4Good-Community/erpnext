@@ -636,7 +636,7 @@
    "label": "Total household members"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnati Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
    "fieldname": "income_sources",
    "fieldtype": "Select",
    "label": "Income Sources",
@@ -723,7 +723,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-08-16 14:31:32.358328",
+ "modified": "2024-08-20 13:56:39.778878",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",
