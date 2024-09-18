@@ -30,7 +30,7 @@
   },
   {
    "chart": "Impact on Unnat Didi Self Income",
-   "width": "Half"
+   "width": "Full"
   },
   {
    "chart": "Average Sales Value by Unnat Didis",
@@ -48,7 +48,7 @@
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
- "modified": "2024-08-16 15:36:09.596846",
+ "modified": "2024-09-18 17:38:28.256613",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Unnat Didi Post Sales Dashboard",
