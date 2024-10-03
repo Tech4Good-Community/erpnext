@@ -9,7 +9,7 @@
  "idx": 0,
  "is_standard": "Yes",
  "letterhead": null,
- "modified": "2024-02-02 15:35:01.823343",
+ "modified": "2024-10-01 12:39:08.904462",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Customer Visit Frequency",
@@ -24,6 +24,9 @@
   },
   {
    "role": "Accounts User"
+  },
+  {
+   "role": "Center User"
   }
  ]
 }

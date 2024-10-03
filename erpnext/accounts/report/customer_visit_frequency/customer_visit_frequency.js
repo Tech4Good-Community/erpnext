@@ -20,6 +20,12 @@ frappe.query_reports["Customer Visit Frequency"] = {
             "label": __("To Date"),
             "fieldtype": "Date",
             "reqd": 1
+        },
+        {
+            "fieldname":"center_name",
+            "label": __("Center"),
+            "fieldtype":"Link",
+            "options": "Warehouse",
         }
     ],
     "formatter": function (value, row, column, data, default_formatter) {
