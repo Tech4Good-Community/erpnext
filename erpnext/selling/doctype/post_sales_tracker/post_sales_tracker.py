@@ -17,6 +17,7 @@ class PostSalesTracker(Document):
 
 		amended_from: DF.Link | None
 		block: DF.Data | None
+		center_name: DF.Link | None
 		change_profit_percentage: DF.Check
 		customer_group: DF.Data | None
 		customer_name: DF.Link | None

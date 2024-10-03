@@ -86,6 +86,7 @@ class SalesInvoice(SellingController):
 		base_write_off_amount: DF.Currency
 		campaign: DF.Link | None
 		cash_bank_account: DF.Link | None
+		center_name: DF.Link | None
 		change_amount: DF.Currency
 		commission_rate: DF.Float
 		company: DF.Link

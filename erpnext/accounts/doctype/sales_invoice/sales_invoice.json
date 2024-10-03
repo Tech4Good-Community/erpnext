@@ -19,6 +19,7 @@
   "posting_time",
   "set_posting_time",
   "due_date",
+  "center_name",
   "column_break_14",
   "is_pos",
   "pos_profile",
@@ -2170,6 +2171,13 @@
    "fieldtype": "Check",
    "label": "Don't Create Loyalty Points",
    "no_copy": 1
+  },
+  {
+   "fetch_from": "customer.center_name",
+   "fieldname": "center_name",
+   "fieldtype": "Link",
+   "label": "Center Name",
+   "options": "Warehouse"
   }
  ],
  "icon": "fa fa-file-text",
@@ -2186,7 +2194,7 @@
    "link_fieldname": "sales_invoice"
   }
  ],
- "modified": "2024-02-01 20:03:16.197238",
+ "modified": "2024-09-30 16:39:07.614948",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Sales Invoice",

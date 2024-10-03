@@ -24,6 +24,7 @@
   "date",
   "change_profit_percentage",
   "percentage_of_profit_made",
+  "center_name",
   "section_break_pbec",
   "items",
   "total_sales_amount"
@@ -153,12 +154,19 @@
    "fieldname": "village",
    "fieldtype": "Data",
    "label": "Village"
+  },
+  {
+   "fetch_from": "customer_name.center_name",
+   "fieldname": "center_name",
+   "fieldtype": "Link",
+   "label": "Center Name",
+   "options": "Warehouse"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-05-14 17:09:05.547162",
+ "modified": "2024-09-30 15:50:10.678205",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Tracker",
