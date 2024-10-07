@@ -50,7 +50,7 @@ class Customer(TransactionBase):
 		customer_pos_id: DF.Data | None
 		customer_primary_address: DF.Link | None
 		customer_primary_contact: DF.Link | None
-		customer_type: DF.Literal["Company", "Individual", "Proprietorship", "Partnership", "Unnat Didi SHG"]
+		customer_type: DF.Literal["Company", "Individual", "Proprietorship", "Partnership", "Uttam Didi SHG"]
 		date_of_joining_the_programme: DF.Date | None
 		default_bank_account: DF.Link | None
 		default_commission_rate: DF.Float
@@ -68,7 +68,7 @@ class Customer(TransactionBase):
 		is_frozen: DF.Check
 		is_internal_customer: DF.Check
 		is_leader: DF.Check
-		is_unnat_didi_working_as_a_master_trainer_in_our_programme: DF.Literal["", "Master Trainer"]
+		is_uttam_didi_working_as_a_master_trainer_in_our_programme: DF.Literal["", "Master Trainer"]
 		language: DF.Link | None
 		lead_name: DF.Link | None
 		leadership_position_held: DF.Literal["None", "Secretary-CLF", "Secretary-VO", "Secretary-SHG", "President- CLF", "President- VO", "President- SHG", "Treasurer- CLF", "Treasurer- VO", "Treasurer- SHG"]

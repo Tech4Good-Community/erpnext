@@ -23,43 +23,32 @@ def get_columns():
     ]
 
 def get_data(filters):
-    from_date = filters.get("from_date") or nowdate()
-    to_date = filters.get("to_date") or nowdate()
+    from_date = filters.get("from_date")
+    to_date = filters.get("to_date")
     customer = filters.get("customer")
 
     data = []
+    
+    # Fetch data for customers based on the customer filter
     if customer:
-        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Unnat Didi SHG"})
+        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Uttam Didi SHG"})
     else:
-        # If the customer filter is not provided, fetch data for all customers
-        customers = frappe.get_all("Customer", filters={"customer_group": "Unnat Didi SHG"})
+        customers = frappe.get_all("Customer", filters={"customer_group": "Uttam Didi SHG"})
 
     for customer in customers:
         mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income"))
-        
         post_sales_data = get_post_sales_data(customer.name, from_date, to_date)
-
         if post_sales_data:
             total_amount_paid = sum(doc.total_amount_paid for doc in post_sales_data)
             total_count = len(post_sales_data)
-            if total_count > 0:
-                 average_paid_amount = total_amount_paid / total_count
-            else:
-                average_paid_amount = 0
+            average_paid_amount = total_amount_paid / total_count if total_count > 0 else 0
             total_sales_amount = sum(doc.total_sales_amount for doc in post_sales_data)
-            if total_count > 0:
-                 average_sales_amount = total_sales_amount / total_count
-            else:
-                average_paid_amount = 0
+            average_sales_amount = total_sales_amount / total_count if total_count > 0 else 0
             overall_profit = total_sales_amount - total_amount_paid
 
             additional_amount_made = mean_monthly_income + overall_profit
-            if mean_monthly_income != 0:
-                improvement_in_self_income = (overall_profit / mean_monthly_income) * 100 if mean_monthly_income != 0 else 0
-            else:
-                improvement_in_self_income = 100
-            
-            # Categorize customers based on improvement in self income
+            improvement_in_self_income = (overall_profit / mean_monthly_income) * 100 if mean_monthly_income != 0 else 100
+
             improvement_category = categorize_improvement(improvement_in_self_income)
             total_sales_category = categorize_total_sales(total_sales_amount)
             
@@ -80,18 +69,19 @@ def get_data(filters):
     return data
 
 def get_post_sales_data(customer, from_date, to_date):
+    filters = {
+        "customer_name": customer
+    }
+    if from_date and to_date:
+        filters["date"] = ["between", [from_date, to_date]]
+    
     post_sales_data = frappe.get_all(
         "Post Sales Tracker",
-        filters={
-            "customer_name": customer,
-            "date": ["between", [from_date, to_date]]
-        },
+        filters=filters,
         fields=["total_amount_paid", "total_sales_amount"]
     )
-    if post_sales_data != None:
-        return post_sales_data
-    else:
-        return False 
+    
+    return post_sales_data if post_sales_data else False
 
 def categorize_improvement(improvement_percentage):
     if 0 <= improvement_percentage <= 25:

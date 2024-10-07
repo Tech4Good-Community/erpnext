@@ -54,7 +54,7 @@
   "average_monthly_household_income",
   "date_of_joining_the_programme",
   "column_break_45",
-  "is_unnat_didi_working_as_a_master_trainer_in_our_programme",
+  "is_uttam_didi_working_as_a_master_trainer_in_our_programme",
   "customer_details",
   "mean_monthly_income",
   "mean_monthly_household_income",
@@ -119,7 +119,7 @@
    "set_only_once": 1
   },
   {
-   "depends_on": "eval:doc.customer_type!='Company' && doc.customer_type != 'Unnat Didi SHG'",
+   "depends_on": "eval:doc.customer_type!='Company' && doc.customer_type != 'Uttam Didi SHG'",
    "fieldname": "salutation",
    "fieldtype": "Link",
    "label": "Salutation",
@@ -138,7 +138,7 @@
    "search_index": 1
   },
   {
-   "depends_on": "eval:doc.customer_type != 'Company' && doc.customer_type != 'Unnat Didi SHG'",
+   "depends_on": "eval:doc.customer_type != 'Company' && doc.customer_type != 'Uttam Didi SHG'",
    "fieldname": "gender",
    "fieldtype": "Link",
    "label": "Gender",
@@ -151,7 +151,7 @@
    "label": "Customer Type",
    "oldfieldname": "customer_type",
    "oldfieldtype": "Select",
-   "options": "Company\nIndividual\nProprietorship\nPartnership\nUnnat Didi SHG",
+   "options": "Company\nIndividual\nProprietorship\nPartnership\nUttam Didi SHG",
    "reqd": 1
   },
   {
@@ -161,7 +161,7 @@
    "options": "Bank Account"
   },
   {
-   "depends_on": "eval:doc.customer_type != 'Company' && doc.customer_type != 'Unnat Didi SHG'",
+   "depends_on": "eval:doc.customer_type != 'Company' && doc.customer_type != 'Uttam Didi SHG'",
    "fieldname": "lead_name",
    "fieldtype": "Link",
    "label": "From Lead",
@@ -185,7 +185,7 @@
    "width": "50%"
   },
   {
-   "depends_on": "eval: doc.customer_type != 'Unnat Didi SHG'",
+   "depends_on": "eval: doc.customer_type != 'Uttam Didi SHG'",
    "fieldname": "account_manager",
    "fieldtype": "Link",
    "label": "Account Manager",
@@ -203,7 +203,7 @@
    "search_index": 1
   },
   {
-   "depends_on": "doc.customer_type != 'Unnat Didi SHG'",
+   "depends_on": "doc.customer_type != 'Uttam Didi SHG'",
    "fieldname": "territory",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -273,7 +273,7 @@
    "fieldtype": "Column Break"
   },
   {
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "language",
    "fieldtype": "Link",
    "label": "Print Language",
@@ -294,7 +294,7 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "website",
    "fieldtype": "Data",
    "label": "Website"
@@ -399,14 +399,14 @@
    "fieldtype": "Column Break"
   },
   {
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "market_segment",
    "fieldtype": "Link",
    "label": "Market Segment",
    "options": "Market Segment"
   },
   {
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "industry",
    "fieldtype": "Link",
    "label": "Industry",
@@ -463,7 +463,7 @@
    "options": "Sales Team"
   },
   {
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "customer_pos_id",
    "fieldtype": "Data",
    "label": "Customer POS id",
@@ -497,7 +497,7 @@
    "options": "Tax Withholding Category"
   },
   {
-   "depends_on": "eval: doc.customer_type != 'Unnat Didi SHG'",
+   "depends_on": "eval: doc.customer_type != 'Uttam Didi SHG'",
    "fieldname": "opportunity_name",
    "fieldtype": "Link",
    "label": "From Opportunity",
@@ -511,7 +511,7 @@
    "label": "Contact & Address"
   },
   {
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "defaults_tab",
    "fieldtype": "Section Break",
    "label": "Defaults"
@@ -571,7 +571,7 @@
   {
    "collapsible": 1,
    "collapsible_depends_on": "is_internal_customer",
-   "depends_on": "eval: doc.customer_type != \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type != \"Uttam Didi SHG\"",
    "fieldname": "internal_customer_section",
    "fieldtype": "Section Break",
    "label": "Internal Customer"
@@ -600,43 +600,43 @@
    "fieldtype": "Column Break"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "block",
    "fieldtype": "Data",
    "label": "Block"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "village",
    "fieldtype": "Data",
    "label": "Village"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "state",
    "fieldtype": "Data",
    "label": "State"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "age",
    "fieldtype": "Int",
    "label": "Age"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "shg_name",
    "fieldtype": "Data",
    "label": "SHG Name"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "total_household_members",
    "fieldtype": "Int",
    "label": "Total household members"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "income_sources",
    "fieldtype": "Select",
    "label": "Income Sources",
@@ -644,7 +644,7 @@
   },
   {
    "default": "0",
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "is_leader",
    "fieldtype": "Check",
    "label": "is Leader?"
@@ -657,59 +657,58 @@
    "options": "None\nSecretary-CLF\nSecretary-VO\nSecretary-SHG\nPresident- CLF\nPresident- VO\nPresident- SHG\nTreasurer- CLF\nTreasurer- VO\nTreasurer- SHG"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "average_monthly_income_of_self",
    "fieldtype": "Select",
    "label": "Average monthly income of self",
    "options": "0\n< \u20b9500\n\u20b9500- \u20b91000\n\u20b91000- \u20b92500\n\u20b92500- \u20b95000\n> \u20b95000"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "average_monthly_household_income",
    "fieldtype": "Select",
    "label": "Average monthly household income",
    "options": "0\n< \u20b91000\n\u20b91000- \u20b93000\n\u20b93000- \u20b95000\n\u20b95000- \u20b910000\n> \u20b910000"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "date_of_joining_the_programme",
    "fieldtype": "Date",
    "label": "Date of joining the programme"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
-   "fieldname": "is_unnat_didi_working_as_a_master_trainer_in_our_programme",
-   "fieldtype": "Select",
-   "label": "Is Unnat didi working as a Master trainer in our programme?",
-   "options": "\nMaster Trainer"
-  },
-  {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "education",
    "fieldtype": "Select",
    "label": "Education",
    "options": "Primary\nSecondary (10th Pass)\nElementary (8th)\nUneducated\nHigher Secondary (12th Pass)\nGraduation\nGraduation & Above\nVocational Education"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "social_category",
    "fieldtype": "Select",
    "label": "Social Category",
    "options": "SC\nST\nOBC\nMinority\nGeneral\nOthers"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "mean_monthly_income",
    "fieldtype": "Select",
    "label": "Mean Monthly Income",
    "options": "0\n250\n750\n1750\n3750\n5000"
   },
   {
-   "depends_on": "eval: doc.customer_type == \"Unnat Didi SHG\"",
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
    "fieldname": "mean_monthly_household_income",
    "fieldtype": "Select",
    "label": "Mean Monthly Household Income",
    "options": "0\n1000\n2000\n4000\n7500\n10000"
+  },
+  {
+   "fieldname": "is_uttam_didi_working_as_a_master_trainer_in_our_programme",
+   "fieldtype": "Select",
+   "label": "Is Uttam didi working as a Master trainer in our programme?",
+   "options": "\nMaster Trainer"
   }
  ],
  "icon": "fa fa-user",
@@ -723,7 +722,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-02-09 18:17:49.921484",
+ "modified": "2024-10-04 14:04:04.930191",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",

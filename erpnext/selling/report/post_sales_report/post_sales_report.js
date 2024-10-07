@@ -2,13 +2,13 @@ frappe.query_reports["Post Sales Report"] = {
     "filters": [
         {
             "fieldname": "customer",
-            "label": __("Unnat Didi Name"),
+            "label": __("Uttam Didi Name"),
             "fieldtype": "Link",
             "options": "Customer",
             "get_query": function () {
                 return {
                     "filters": {
-                        "customer_group": "Unnat Didi SHG"
+                        "customer_group": "Uttam Didi SHG"
                     }
                 };
             }
@@ -17,13 +17,13 @@ frappe.query_reports["Post Sales Report"] = {
             "fieldname": "from_date",
             "label": __("From Date"),
             "fieldtype": "Date",
-            "reqd": 1
+            //"reqd": 1
         },
         {
             "fieldname": "to_date",
             "label": __("To Date"),
             "fieldtype": "Date",
-            "reqd": 1
+            //"reqd": 1
         },
         {
             "fieldname" : "state",
