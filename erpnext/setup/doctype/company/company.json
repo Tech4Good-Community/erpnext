@@ -766,7 +766,7 @@
  "image_field": "company_logo",
  "is_tree": 1,
  "links": [],
- "modified": "2023-10-23 10:19:24.322898",
+ "modified": "2024-10-09 15:58:03.451143",
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Company",
@@ -822,6 +822,11 @@
    "role": "Accounts Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "role": "Center User"
   }
  ],
  "show_name_in_global_search": 1,

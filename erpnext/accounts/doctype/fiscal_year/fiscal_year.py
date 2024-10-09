@@ -16,9 +16,8 @@ class FiscalYear(Document):
 	from typing import TYPE_CHECKING
 
 	if TYPE_CHECKING:
-		from frappe.types import DF
-
 		from erpnext.accounts.doctype.fiscal_year_company.fiscal_year_company import FiscalYearCompany
+		from frappe.types import DF
 
 		auto_created: DF.Check
 		companies: DF.Table[FiscalYearCompany]

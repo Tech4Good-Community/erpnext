@@ -462,7 +462,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2023-11-20 09:37:47.650347",
+ "modified": "2024-10-09 16:00:16.336445",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Accounts Settings",
@@ -484,6 +484,13 @@
   {
    "read": 1,
    "role": "Purchase User"
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "role": "Center User",
+   "select": 1,
+   "write": 1
   }
  ],
  "quick_entry": 1,

@@ -740,7 +740,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-09-30 15:28:17.429880",
+ "modified": "2024-10-09 15:35:22.898434",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",
@@ -815,6 +815,20 @@
    "read": 1,
    "report": 1,
    "role": "Accounts Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
+   "share": 1,
+   "write": 1
   }
  ],
  "quick_entry": 1,

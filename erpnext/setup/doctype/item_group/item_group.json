@@ -135,7 +135,7 @@
  "is_tree": 1,
  "links": [],
  "max_attachments": 3,
- "modified": "2023-10-12 13:44:13.611287",
+ "modified": "2024-10-09 15:52:52.858598",
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Item Group",
@@ -200,6 +200,17 @@
    "role": "Desk User",
    "select": 1,
    "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
+   "share": 1,
+   "write": 1
   }
  ],
  "search_fields": "parent_item_group",

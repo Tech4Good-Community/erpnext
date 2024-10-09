@@ -193,7 +193,7 @@
  "idx": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2024-01-10 04:57:33.681676",
+ "modified": "2024-10-09 15:55:14.739310",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Account",
@@ -246,6 +246,16 @@
    "role": "Accounts Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
+   "share": 1
   }
  ],
  "search_fields": "account_number",

@@ -125,7 +125,7 @@
  "idx": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2022-01-31 13:22:58.916273",
+ "modified": "2024-10-09 15:56:02.648774",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Cost Center",
@@ -163,6 +163,12 @@
   {
    "read": 1,
    "role": "Purchase User"
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "role": "Center User",
+   "select": 1
   }
  ],
  "search_fields": "parent_cost_center, is_group",
