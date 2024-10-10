@@ -8,7 +8,7 @@ on:
       - '**.md'
       - '**.html'
   schedule:
-    # Run everday at midnight UTC / 5:30 IST
+    # Run everyday at midnight UTC / 5:30 IST
     - cron: "0 0 * * *"
   workflow_dispatch:
     inputs:
@@ -56,7 +56,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v2
         with:
-          python-version: '3.10'
+          python-version: '3.11'
 
       - name: Check for valid Python & Merge Conflicts
         run: |
@@ -71,6 +71,16 @@ jobs:
         with:
           node-version: 18
           check-latest: true
+
+      # Install Python 2.7 for node-sass
+      - name: Install Python 2.7
+        run: sudo apt-get install python2.7
+
+      - name: Set Python 2.7 for node-gyp
+        run: |
+          sudo ln -sf /usr/bin/python2.7 /usr/bin/python
+        env:
+          PATH: /usr/bin:$PATH
 
       - name: Add to Hosts
         run: echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
