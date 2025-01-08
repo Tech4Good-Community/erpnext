@@ -255,7 +255,7 @@
  "idx": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2023-05-29 13:10:43.333160",
+ "modified": "2025-01-08 15:43:53.701131",
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Warehouse",
@@ -306,6 +306,17 @@
   {
    "read": 1,
    "role": "Manufacturing User"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
+   "share": 1,
+   "write": 1
   }
  ],
  "show_name_in_global_search": 1,

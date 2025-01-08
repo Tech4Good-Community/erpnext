@@ -11,14 +11,14 @@
  "is_public": 0,
  "is_standard": 1,
  "label": "Total Villages Covered",
- "modified": "2024-10-04 13:50:33.611205",
- "modified_by": "Administrator",
+ "modified": "2025-01-07 15:03:03.909065",
+ "modified_by": "helo@tech4goodcommunity.com",
  "module": "Selling",
  "name": "Total Villages Covered",
  "owner": "Administrator",
  "parent_document_type": "",
  "report_function": "Sum",
  "show_percentage_stats": 1,
- "stats_time_interval": "Daily",
+ "stats_time_interval": "Weekly",
  "type": "Document Type"
 }

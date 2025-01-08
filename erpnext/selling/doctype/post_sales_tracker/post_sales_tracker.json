@@ -24,6 +24,7 @@
   "date",
   "change_profit_percentage",
   "percentage_of_profit_made",
+  "center_name",
   "section_break_pbec",
   "items",
   "total_sales_amount"
@@ -118,7 +119,8 @@
   {
    "fieldname": "date",
    "fieldtype": "Date",
-   "label": "Date "
+   "label": "Date ",
+   "reqd": 1
   },
   {
    "default": "15",
@@ -152,12 +154,19 @@
    "fieldname": "village",
    "fieldtype": "Data",
    "label": "Village"
+  },
+  {
+   "fetch_from": "customer_name.center_name",
+   "fieldname": "center_name",
+   "fieldtype": "Link",
+   "label": "Center Name",
+   "options": "Warehouse"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-02-09 18:18:50.139344",
+ "modified": "2025-01-08 15:44:23.817815",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Tracker",
@@ -173,6 +182,23 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
    "share": 1,
    "submit": 1,
    "write": 1

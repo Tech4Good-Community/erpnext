@@ -53,6 +53,8 @@
   "average_monthly_income_of_self",
   "average_monthly_household_income",
   "date_of_joining_the_programme",
+  "center_user",
+  "center_name",
   "column_break_45",
   "is_uttam_didi_working_as_a_master_trainer_in_our_programme",
   "customer_details",
@@ -709,6 +711,21 @@
    "fieldtype": "Select",
    "label": "Is Uttam didi working as a Master trainer in our programme?",
    "options": "\nMaster Trainer"
+  },
+  {
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
+   "fieldname": "center_user",
+   "fieldtype": "Link",
+   "label": "Center User",
+   "options": "Center User Details"
+  },
+  {
+   "depends_on": "eval: doc.customer_type == \"Uttam Didi SHG\"",
+   "fetch_from": "center_user.centerwarehouse",
+   "fieldname": "center_name",
+   "fieldtype": "Link",
+   "label": "Center Name",
+   "options": "Warehouse"
   }
  ],
  "icon": "fa fa-user",
@@ -722,7 +739,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2024-10-04 14:04:04.930191",
+ "modified": "2025-01-08 15:29:40.424709",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",
@@ -797,6 +814,19 @@
    "read": 1,
    "report": 1,
    "role": "Accounts Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
+   "share": 1,
+   "write": 1
   }
  ],
  "quick_entry": 1,

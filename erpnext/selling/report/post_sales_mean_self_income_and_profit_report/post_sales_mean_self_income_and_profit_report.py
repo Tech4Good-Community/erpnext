@@ -1,6 +1,5 @@
 import frappe
 from frappe import _
-from frappe.utils import nowdate
 
 def execute(filters=None):
     columns = get_columns()
@@ -12,48 +11,62 @@ def get_columns():
         {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Link", "options": "Customer", "width": 120},
         {"label": _("Mean Monthly Income"), "fieldname": "mean_monthly_income", "fieldtype": "Currency", "width": 120},
         {"label": _("Total Amount Paid"), "fieldname": "total_amount_paid", "fieldtype": "Currency", "width": 120},
+        {"label": _("Center Name"), "fieldname": "center_name", "fieldtype": "Link", "options": "Warehouse", "width": 150},
         {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 120},
         {"label": _("Overall Profit"), "fieldname": "overall_profit", "fieldtype": "Currency", "width": 120},
         {"label": _("Uttam Impacted Monthly Income"), "fieldname": "uttam_impacted_monthly_income", "fieldtype": "Currency", "width": 120},
         {"label": _("Improvement in Self Income"), "fieldname": "improvement_in_self_income", "fieldtype": "Percent", "width": 120},
         {"label": _("Purchase Frequency Category"), "fieldname": "total_sales_category", "fieldtype": "Data", "width": 120},
         {"label": _("Improvement Category"), "fieldname": "improvement_category", "fieldtype": "Data", "width": 120},
-        {"label":_("Average Amount Paid"), "fieldname": "average_paid_amount", "fieldtype":"Currency", "width":120},
-        {"label":_("Average Sales Amount"), "fieldname": "average_sales_amount", "fieldtype":"Currency", "width":120}
+        {"label": _("Average Amount Paid"), "fieldname": "average_paid_amount", "fieldtype": "Currency", "width": 120},
+        {"label": _("Average Sales Amount"), "fieldname": "average_sales_amount", "fieldtype": "Currency", "width": 120}
     ]
 
 def get_data(filters):
     from_date = filters.get("from_date")
     to_date = filters.get("to_date")
     customer = filters.get("customer")
+    center_name = filters.get("center_name")  # Get center name from filters
 
     data = []
-    
+
     # Fetch data for customers based on the customer filter
+    customer_filters = {"customer_group": "Uttam Didi SHG"}
     if customer:
-        customers = frappe.get_all("Customer", filters={"name": customer, "customer_group": "Uttam Didi SHG"})
-    else:
-        customers = frappe.get_all("Customer", filters={"customer_group": "Uttam Didi SHG"})
+        customer_filters["name"] = customer
+    if center_name:
+        customer_filters["center_name"] = center_name  # Filter by the selected center
+
+    customers = frappe.get_all("Customer", filters=customer_filters)
 
     for customer in customers:
-        mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income"))
-        post_sales_data = get_post_sales_data(customer.name, from_date, to_date)
+        # Fetch and ensure mean_monthly_income is treated as a float
+        mean_monthly_income = float(frappe.get_value("Customer", customer.name, "mean_monthly_income") or 0)
+
+        post_sales_data = get_post_sales_data(customer.name, from_date, to_date, center_name)
+
         if post_sales_data:
-            total_amount_paid = sum(doc.total_amount_paid for doc in post_sales_data)
+            total_amount_paid = sum(float(doc['total_amount_paid']) for doc in post_sales_data)
+            total_sales_amount = sum(float(doc['total_sales_amount']) for doc in post_sales_data)
             total_count = len(post_sales_data)
             average_paid_amount = total_amount_paid / total_count if total_count > 0 else 0
-            total_sales_amount = sum(doc.total_sales_amount for doc in post_sales_data)
             average_sales_amount = total_sales_amount / total_count if total_count > 0 else 0
-            overall_profit = total_sales_amount - total_amount_paid
 
-            additional_amount_made = mean_monthly_income + overall_profit
-            improvement_in_self_income = (overall_profit / mean_monthly_income) * 100 if mean_monthly_income != 0 else 100
+            # Ensure overall_profit is treated as a float
+            overall_profit = float(total_sales_amount - total_amount_paid)
+
+            # Safely calculate additional_amount_made
+            additional_amount_made = float(mean_monthly_income) + float(overall_profit)
+
+            improvement_in_self_income = (overall_profit / mean_monthly_income) * 100 if mean_monthly_income != 0 else 0
 
             improvement_category = categorize_improvement(improvement_in_self_income)
             total_sales_category = categorize_total_sales(total_sales_amount)
-            
+
+            # Append the data for each customer
             data.append({
                 "customer_name": customer.name,
+                "center_name": center_name or post_sales_data[0].get("center_name"),  # Get from data or filter
                 "mean_monthly_income": mean_monthly_income,
                 "total_amount_paid": total_amount_paid,
                 "total_sales_amount": total_sales_amount,
@@ -68,19 +81,21 @@ def get_data(filters):
 
     return data
 
-def get_post_sales_data(customer, from_date, to_date):
+def get_post_sales_data(customer, from_date, to_date, center_name):
     filters = {
         "customer_name": customer
     }
+    if center_name:
+        filters["center_name"] = center_name  # Filter by the selected center
     if from_date and to_date:
         filters["date"] = ["between", [from_date, to_date]]
-    
+
     post_sales_data = frappe.get_all(
         "Post Sales Tracker",
         filters=filters,
-        fields=["total_amount_paid", "total_sales_amount"]
+        fields=["total_amount_paid", "total_sales_amount", "center_name"]
     )
-    
+
     return post_sales_data if post_sales_data else False
 
 def categorize_improvement(improvement_percentage):

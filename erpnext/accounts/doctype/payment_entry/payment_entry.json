@@ -760,7 +760,7 @@
    "table_fieldname": "payment_entries"
   }
  ],
- "modified": "2024-01-08 13:17:15.744754",
+ "modified": "2025-01-08 15:33:36.055247",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Payment Entry",
@@ -795,6 +795,21 @@
    "read": 1,
    "report": 1,
    "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
    "share": 1,
    "submit": 1,
    "write": 1
