@@ -24,11 +24,11 @@ def execute(filters=None):
             data.extend(customer_data)
 
     columns = [
-        {"fieldname": "customer", "label": _("Customer"), "fieldtype": "Link", "options": "Customer", "width": 120},
-        {"fieldname": "center_name", "label": _("Center"), "fieldtype": "Link", "options": "Warehouse", "width": 150},
-        {"fieldname": "frequency", "label": _("Days since last visit"), "fieldtype": "Int", "width": 150},
-        {"fieldname": "frequency_status", "label": _("Frequency Status"), "fieldtype": "Data", "width": 180},
-        {"fieldname": "total_visits", "label": _("Total Visits"), "fieldtype": "Int", "width": 150}
+        {"fieldname": "customer", "label": _("Customer"), "fieldtype": "Link", "options": "Customer", "width": 300},
+        {"fieldname": "center_name", "label": _("Center"), "fieldtype": "Link", "options": "Warehouse", "width": 300},
+        {"fieldname": "frequency", "label": _("Days since last visit"), "fieldtype": "Int", "width": 300},
+        {"fieldname": "frequency_status", "label": _("Frequency Status"), "fieldtype": "Data", "width": 300},
+        {"fieldname": "total_visits", "label": _("Total Visits"), "fieldtype": "Int", "width": 300}
     ]
 
     return columns, data

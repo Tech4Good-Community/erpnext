@@ -65,7 +65,7 @@
    "options": "Customer"
   },
   {
-   "fetch_from": "sales_invoice.customer_group",
+   "fetch_from": "customer_name.customer_group",
    "fieldname": "customer_group",
    "fieldtype": "Data",
    "label": "Customer Group"
@@ -166,7 +166,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-10-09 15:56:39.815944",
+ "modified": "2025-01-07 16:28:36.998331",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Tracker",

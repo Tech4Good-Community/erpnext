@@ -681,7 +681,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-01-12 11:56:58.644882",
+ "modified": "2025-01-07 16:22:54.898725",
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Stock Entry",
@@ -742,6 +742,19 @@
    "read": 1,
    "report": 1,
    "role": "Stock Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
    "share": 1,
    "submit": 1,
    "write": 1

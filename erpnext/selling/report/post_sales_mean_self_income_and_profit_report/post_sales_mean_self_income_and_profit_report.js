@@ -8,6 +8,13 @@ frappe.query_reports["Post Sales Mean Self Income and Profit Report"] = {
 				"label": __("Customer"),
 				"fieldtype": "Link",
 				"options": "Customer",
+				"get_query": function() {
+				return {
+					"filters": {
+						"customer_group": "Unnat Didi SHG"
+					}
+				};
+			}
 			},
 			{
 				"fieldname": "from_date",
