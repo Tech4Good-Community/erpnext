@@ -20,13 +20,13 @@ frappe.query_reports["Customer Visit Frequency"] = {
             "fieldname": "from_date",
             "label": __("From Date"),
             "fieldtype": "Date",
-            "reqd": 1
+            "default": get_start_of_current_year()
         },
         {
             "fieldname": "to_date",
             "label": __("To Date"),
             "fieldtype": "Date",
-            "reqd": 1
+            "default": get_end_of_current_year()
         },
         {
             "fieldname": "center_name",
@@ -36,3 +36,13 @@ frappe.query_reports["Customer Visit Frequency"] = {
         }
     ]
 };
+
+function get_start_of_current_year() {
+    const now = new Date();
+    return new Date(now.getFullYear(), 0, 1);  // January 1st of current year
+}
+
+function get_end_of_current_year() {
+    const now = new Date();
+    return new Date(now.getFullYear(), 11, 31);  // December 31st of current year
+}
