@@ -8,18 +8,18 @@ def execute(filters=None):
 
 def get_columns():
     return [
-        {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Link", "options": "Customer", "width": 120},
-        {"label": _("Mean Monthly Income"), "fieldname": "mean_monthly_income", "fieldtype": "Currency", "width": 120},
-        {"label": _("Total Amount Paid"), "fieldname": "total_amount_paid", "fieldtype": "Currency", "width": 120},
-        {"label": _("Center Name"), "fieldname": "center_name", "fieldtype": "Link", "options": "Warehouse", "width": 150},
-        {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 120},
-        {"label": _("Overall Profit"), "fieldname": "overall_profit", "fieldtype": "Currency", "width": 120},
-        {"label": _("Unnat Impacted Monthly Income"), "fieldname": "unnat_impacted_monthly_income", "fieldtype": "Currency", "width": 120},
-        {"label": _("Improvement in Self Income"), "fieldname": "improvement_in_self_income", "fieldtype": "Percent", "width": 120},
-        {"label": _("Purchase Frequency Category"), "fieldname": "total_sales_category", "fieldtype": "Data", "width": 120},
-        {"label": _("Improvement Category"), "fieldname": "improvement_category", "fieldtype": "Data", "width": 120},
-        {"label": _("Average Amount Paid"), "fieldname": "average_paid_amount", "fieldtype": "Currency", "width": 120},
-        {"label": _("Average Sales Amount"), "fieldname": "average_sales_amount", "fieldtype": "Currency", "width": 120}
+        {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Link", "options": "Customer", "width": 200},
+        {"label": _("Mean Monthly Income"), "fieldname": "mean_monthly_income", "fieldtype": "Currency", "width": 200},
+        {"label": _("Total Amount Paid"), "fieldname": "total_amount_paid", "fieldtype": "Currency", "width": 200},
+        {"label": _("Center Name"), "fieldname": "center_name", "fieldtype": "Link", "options": "Warehouse", "width": 200},
+        {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 200},
+        {"label": _("Overall Profit"), "fieldname": "overall_profit", "fieldtype": "Currency", "width": 200},
+        {"label": _("Unnat Impacted Monthly Income"), "fieldname": "unnat_impacted_monthly_income", "fieldtype": "Currency", "width": 200},
+        {"label": _("Improvement in Self Income"), "fieldname": "improvement_in_self_income", "fieldtype": "Percent", "width": 200},
+        {"label": _("Purchase Frequency Category"), "fieldname": "total_sales_category", "fieldtype": "Data", "width": 200},
+        {"label": _("Improvement Category"), "fieldname": "improvement_category", "fieldtype": "Data", "width": 200},
+        {"label": _("Average Amount Paid"), "fieldname": "average_paid_amount", "fieldtype": "Currency", "width": 200},
+        {"label": _("Average Sales Amount"), "fieldname": "average_sales_amount", "fieldtype": "Currency", "width": 200}
     ]
 
 def get_data(filters):

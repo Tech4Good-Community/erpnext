@@ -43,7 +43,7 @@ class Customer(TransactionBase):
 		average_monthly_income_of_self: DF.Literal["0", "< \u20b9500", "\u20b9500- \u20b91000", "\u20b91000- \u20b92500", "\u20b92500- \u20b95000", "> \u20b95000"]
 		block: DF.Data | None
 		center_name: DF.Link | None
-		center_user: DF.Link | None
+		center_user: DF.Link
 		companies: DF.Table[AllowedToTransactWith]
 		credit_limits: DF.Table[CustomerCreditLimit]
 		customer_details: DF.Text | None
