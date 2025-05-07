@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "autoincrement",
+ "creation": "2025-01-07 14:49:09.384864",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "center_user_id",
+  "center_user_name",
+  "centerwarehouse",
+  "state",
+  "block"
+ ],
+ "fields": [
+  {
+   "fieldname": "center_user_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Center User ID",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "center_user_id.full_name",
+   "fieldname": "center_user_name",
+   "fieldtype": "Data",
+   "label": "Center User Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "centerwarehouse",
+   "fieldtype": "Link",
+   "label": "Center/Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "block",
+   "fieldtype": "Data",
+   "label": "Block"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-07 18:53:23.811195",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Center User Details",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Center User",
+   "select": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "center_user_name",
+ "track_changes": 1
+}

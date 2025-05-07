@@ -166,7 +166,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-01-08 15:44:23.817815",
+ "modified": "2025-05-07 18:55:24.926774",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Tracker",
@@ -198,7 +198,6 @@
    "read": 1,
    "report": 1,
    "role": "Center User",
-   "select": 1,
    "share": 1,
    "submit": 1,
    "write": 1

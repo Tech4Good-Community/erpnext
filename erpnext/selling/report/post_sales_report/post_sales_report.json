@@ -6,10 +6,10 @@
  "docstatus": 0,
  "doctype": "Report",
  "filters": [],
- "idx": 0,
+ "idx": 9,
  "is_standard": "Yes",
  "letterhead": null,
- "modified": "2024-02-02 00:33:44.935195",
+ "modified": "2025-05-07 18:36:00.386937",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Report",
@@ -21,6 +21,10 @@
  "roles": [
   {
    "role": "System Manager"
+  },
+  {
+   "role": "Center User"
   }
- ]
+ ],
+ "timeout": 0
 }
