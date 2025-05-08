@@ -44,7 +44,9 @@ before_install = [
 	"erpnext.setup.install.check_setup_wizard_not_completed",
 	"erpnext.setup.install.check_frappe_version",
 ]
-after_install = "erpnext.setup.install.after_install"
+after_install = ["erpnext.setup.install.after_install", "erpnext.post_sales_installation.share_custom_number_cards_with_everyone",
+                "erpnext.post_sales_installation.setup_center_user_permissions"]
+after_migrate = ["erpnext.post_sales_installation.share_custom_number_cards_with_everyone", "erpnext.post_sales_installation.setup_center_user_permissions"]
 
 boot_session = "erpnext.startup.boot.boot_session"
 notification_config = "erpnext.startup.notifications.get_notification_config"

@@ -5,6 +5,23 @@
 
 // your_app/your_app/doctype/post_sales_tracker/post_sales_tracker.js
 frappe.ui.form.on('Post Sales Tracker', {
+    onload: function(frm) {
+        frappe.call({
+            method: 'erpnext.selling.doctype.post_sales_tracker.post_sales_tracker.get_sales_invoices',
+            callback: function(r) {
+                if (r.message) {
+                    let allowed_invoices = r.message.map(row => row.name);
+                    frm.set_query('sales_invoice', () => {
+                        return {
+                            filters: {
+                                name: ['in', allowed_invoices]
+                            }
+                        };
+                    });
+                }
+            }
+        });
+    },
     sales_invoice: function(frm) {
         var sales_invoice = frm.doc.sales_invoice;
         var percentage_of_profit_made = frm.doc.percentage_of_profit_made

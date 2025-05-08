@@ -1623,7 +1623,6 @@
    "fetch_from": "customer.customer_group",
    "fieldname": "customer_group",
    "fieldtype": "Link",
-   "hidden": 1,
    "hide_days": 1,
    "hide_seconds": 1,
    "label": "Customer Group",
@@ -2195,7 +2194,7 @@
    "link_fieldname": "sales_invoice"
   }
  ],
- "modified": "2025-01-08 16:11:01.017304",
+ "modified": "2025-05-08 19:03:35.892720",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Sales Invoice",

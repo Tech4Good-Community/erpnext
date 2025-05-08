@@ -58,7 +58,7 @@ def get_data(filters):
             # Safely calculate additional_amount_made
             additional_amount_made = float(mean_monthly_income) + float(overall_profit)
 
-            improvement_in_self_income = (overall_profit / mean_monthly_income) * 100 if mean_monthly_income != 0 else 0
+            improvement_in_self_income = (overall_profit / mean_monthly_income) * 100 if mean_monthly_income != 0 else (overall_profit)
 
             improvement_category = categorize_improvement(improvement_in_self_income)
             total_sales_category = categorize_total_sales(total_sales_amount)
