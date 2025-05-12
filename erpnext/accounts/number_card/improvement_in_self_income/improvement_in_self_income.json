@@ -9,7 +9,8 @@
  "is_public": 0,
  "is_standard": 1,
  "label": "Improvement in Self Income",
- "modified": "2024-09-23 17:24:54.715933",
+ "method": "erpnext.numbercardutil.improvement_in_self_income",
+ "modified": "2025-05-12 13:50:37.026128",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Improvement in Self Income",
@@ -19,5 +20,5 @@
  "report_name": "Post Sales Mean Self Income and Profit Report",
  "show_percentage_stats": 1,
  "stats_time_interval": "Daily",
- "type": "Report"
+ "type": "Custom"
 }

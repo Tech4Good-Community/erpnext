@@ -14,25 +14,31 @@ def execute(filters=None):
     else:
         columns, data = get_overall_data(from_date, to_date, center_name)
 
-    data.sort(key=lambda x: x.get("date", datetime.date.min))  # Handle missing dates safely
-
+    data.sort(key=lambda x: x.get("date", datetime.date.min))  # Safely sort by date
     return columns, data
 
 def get_data_for_customer(customer, from_date=None, to_date=None, mean_monthly_income=None, center_name=None):
     columns = get_columns()
     data = []
 
-    # Fetch customers in the specific center
+    # Fetch customers by name and optional center
+    customer_filters = {"name": customer}
+    if center_name:
+        customer_filters["center_name"] = center_name
+
     center_customers = frappe.get_all(
         "Customer",
-        filters={"customer_name": customer, "center_name": center_name},
+        filters=customer_filters,
         fields=["name"]
     )
 
-    # Fetch all sales invoices for the customers within the date range
-    filters = {"docstatus": 1, "customer": ["in", [cust.name for cust in center_customers]]}  # Corrected "customer_name" to "customer"
-    if from_date and to_date:
-        filters["posting_date"] = ["between", [from_date, to_date]]
+    if not center_customers:
+        return columns, []
+
+    filters = {
+        "docstatus": 1,
+        "customer": ["in", [cust.name for cust in center_customers]]
+    }
 
     sales_invoices = frappe.get_all(
         "Sales Invoice",
@@ -40,37 +46,39 @@ def get_data_for_customer(customer, from_date=None, to_date=None, mean_monthly_i
         fields=["name", "customer", "grand_total"]
     )
 
-    # Iterate through sales invoices
-    for sales_invoice in sales_invoices:
-        sales_invoice_name = sales_invoice.name
-        customer_name = sales_invoice.customer
-        total_amount = sales_invoice.grand_total
-
-        # Check if a record exists in Post Sales Tracker for the sales invoice
+    for si in sales_invoices:
+        # Now apply date filters to Post Sales Tracker
+        post_sales_filters = {
+            "sales_invoice": si.name,
+            "docstatus": 1
+        }
+        
+        if from_date and to_date:
+            post_sales_filters["date"] = ["between", [from_date, to_date]]
+        elif from_date:
+            post_sales_filters["date"] = [">=", from_date]
+        elif to_date:
+            post_sales_filters["date"] = ["<=", to_date]
+        
         post_sales_data = frappe.get_all(
             "Post Sales Tracker",
-            filters={"sales_invoice": sales_invoice_name, "center_name": center_name},
+            filters=post_sales_filters,
             fields=["total_sales_amount", "date", "center_name"]
         )
 
         if post_sales_data:
-            date = post_sales_data[0].date
-            total_sales_amount = post_sales_data[0].total_sales_amount
-            profit = total_sales_amount - total_amount
-            center_name = post_sales_data[0].center_name
+            entry = post_sales_data[0]
+            profit = entry.total_sales_amount - si.grand_total
             data.append({
-                "date": date,
-                "sales_invoice": sales_invoice_name,
-                "customer_name": customer_name,
-                "total_amount": total_amount,
-                "total_sales_amount": total_sales_amount,
+                "date": entry.date,
+                "sales_invoice": si.name,
+                "customer_name": si.customer,
+                "total_amount": si.grand_total,
+                "total_sales_amount": entry.total_sales_amount,
                 "profit": profit,
                 "mean_monthly_income": mean_monthly_income,
-                "center_name": center_name
+                "center_name": entry.center_name
             })
-
-    # Sort data by the "date" field in ascending order
-    data.sort(key=lambda x: (x.get("date", datetime.date.min)))
 
     return columns, data
 
@@ -78,76 +86,62 @@ def get_overall_data(from_date=None, to_date=None, center_name=None):
     columns = get_columns()
     data = []
 
-    # Fetch all sales invoices within the date range and center_name filter
     filters = {"docstatus": 1}
-    if from_date and to_date:
-        filters["posting_date"] = ["between", [from_date, to_date]]
-    
-    # Apply filter for center_name if present
-    if center_name:
-        center_customers = frappe.get_all(
-            "Customer",
-            filters={"center_name": center_name},
-            fields=["name"]
-        )
-        filters["customer"] = ["in", [cust.name for cust in center_customers]]
 
     sales_invoices = frappe.get_all(
         "Sales Invoice",
         filters=filters,
-        fields=["name", "customer", "grand_total", "center_name"]
+        fields=["name", "customer", "grand_total"]
     )
 
-    # Iterate through sales invoices
-    for sales_invoice in sales_invoices:
-        sales_invoice_name = sales_invoice.name
-        customer_name = sales_invoice.customer
-        total_amount = sales_invoice.grand_total
-        center_name = sales_invoice.center_name
-
-        # Check if a record exists in Post Sales Tracker for the sales invoice
+    for si in sales_invoices:
+        # Now apply date filters to Post Sales Tracker
+        post_sales_filters = {
+            "sales_invoice": si.name,
+            "docstatus": 1
+        }
+        
+        if from_date and to_date:
+            post_sales_filters["date"] = ["between", [from_date, to_date]]
+        elif from_date:
+            post_sales_filters["date"] = [">=", from_date]
+        elif to_date:
+            post_sales_filters["date"] = ["<=", to_date]
+        
         post_sales_data = frappe.get_all(
             "Post Sales Tracker",
-            filters={"sales_invoice": sales_invoice_name, "center_name": center_name},
+            filters=post_sales_filters,
             fields=["total_sales_amount", "date", "center_name"]
         )
 
         if post_sales_data:
-            date = post_sales_data[0].date
-            total_sales_amount = post_sales_data[0].total_sales_amount
-            profit = total_sales_amount - total_amount
-            center_name = post_sales_data[0].center_name
-
-            mean_monthly_income = get_mean_monthly_income(customer_name)
-
+            entry = post_sales_data[0]
+            profit = entry.total_sales_amount - si.grand_total
+            mean_monthly_income = get_mean_monthly_income(si.customer)
             data.append({
-                "date": date,
-                "sales_invoice": sales_invoice_name,
-                "customer_name": customer_name,
-                "total_amount": total_amount,
-                "total_sales_amount": total_sales_amount,
+                "date": entry.date,
+                "sales_invoice": si.name,
+                "customer_name": si.customer,
+                "total_amount": si.grand_total,
+                "total_sales_amount": entry.total_sales_amount,
                 "profit": profit,
                 "mean_monthly_income": mean_monthly_income,
-                "center_name": center_name
+                "center_name": entry.center_name
             })
-
-    data.sort(key=lambda x: (x.get("date", datetime.date.min)))
 
     return columns, data
 
 def get_mean_monthly_income(customer):
-    # Fetch mean monthly income for the respective customer
-    mean_monthly_income = frappe.get_value("Customer", customer, "mean_monthly_income")
-    return mean_monthly_income or 0  
+    return frappe.get_value("Customer", customer, "mean_monthly_income") or 0
 
 def get_columns():
     return [
-        {"label": _("Posting Date"), "fieldname": "date", "fieldtype": "Date", "width": 300},
-        {"label": _("Sales Invoice"), "fieldname": "sales_invoice", "fieldtype": "Link", "options": "Sales Invoice", "width": 300},
-        {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Data", "width": 300},
-        {"label": _("Center Name"), "fieldname": "center_name", "fieldtype": "Link", "options": "Warehouse", "width": 300},
-        {"label": _("Total Amount"), "fieldname": "total_amount", "fieldtype": "Currency", "width": 300},
-        {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 300},
-        {"label": _("Profit"), "fieldname": "profit", "fieldtype": "Currency", "width": 300},
+        {"label": _("Posting Date"), "fieldname": "date", "fieldtype": "Date", "width": 150},
+        {"label": _("Sales Invoice"), "fieldname": "sales_invoice", "fieldtype": "Link", "options": "Sales Invoice", "width": 180},
+        {"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Data", "width": 200},
+        {"label": _("Center Name"), "fieldname": "center_name", "fieldtype": "Link", "options": "Warehouse", "width": 180},
+        {"label": _("Total Amount"), "fieldname": "total_amount", "fieldtype": "Currency", "width": 150},
+        {"label": _("Total Sales Amount"), "fieldname": "total_sales_amount", "fieldtype": "Currency", "width": 180},
+        {"label": _("Profit"), "fieldname": "profit", "fieldtype": "Currency", "width": 150},
+        {"label": _("Mean Monthly Income"), "fieldname": "mean_monthly_income", "fieldtype": "Currency", "width": 180}
     ]
-

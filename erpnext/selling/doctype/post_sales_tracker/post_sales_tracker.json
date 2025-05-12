@@ -10,6 +10,7 @@
   "section_break_goox",
   "amended_from",
   "sales_invoice",
+  "date",
   "previous_visit_date",
   "customer_name",
   "customer_group",
@@ -21,7 +22,6 @@
   "total_amount_paid",
   "payment_due_date",
   "sales_amount",
-  "date",
   "change_profit_percentage",
   "percentage_of_profit_made",
   "center_name",
@@ -49,26 +49,30 @@
    "fieldname": "sales_invoice",
    "fieldtype": "Link",
    "label": "Sales Invoice",
-   "options": "Sales Invoice"
+   "options": "Sales Invoice",
+   "search_index": 1
   },
   {
    "fetch_from": "sales_invoice.posting_date",
    "fieldname": "previous_visit_date",
    "fieldtype": "Date",
-   "label": "Previous Visit Date"
+   "label": "Previous Visit Date",
+   "read_only": 1
   },
   {
    "fetch_from": "sales_invoice.customer",
    "fieldname": "customer_name",
    "fieldtype": "Link",
    "label": "Customer Name",
-   "options": "Customer"
+   "options": "Customer",
+   "read_only": 1
   },
   {
    "fetch_from": "customer_name.customer_group",
    "fieldname": "customer_group",
    "fieldtype": "Data",
-   "label": "Customer Group"
+   "label": "Customer Group",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_dnuf",
@@ -78,19 +82,22 @@
    "fetch_from": "sales_invoice.total_qty",
    "fieldname": "total_quantity_bought",
    "fieldtype": "Int",
-   "label": "Total Quantity Bought"
+   "label": "Total Quantity Bought",
+   "read_only": 1
   },
   {
    "fetch_from": "sales_invoice.grand_total",
    "fieldname": "total_amount_paid",
    "fieldtype": "Currency",
-   "label": "Total Amount Paid"
+   "label": "Total Amount Paid",
+   "read_only": 1
   },
   {
    "fetch_from": "sales_invoice.due_date",
    "fieldname": "payment_due_date",
    "fieldtype": "Date",
-   "label": "Payment Due date"
+   "label": "Payment Due date",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_pbec",
@@ -141,32 +148,36 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "State"
+   "label": "State",
+   "read_only": 1
   },
   {
    "fetch_from": "customer_name.block",
    "fieldname": "block",
    "fieldtype": "Data",
-   "label": "Block"
+   "label": "Block",
+   "read_only": 1
   },
   {
    "fetch_from": "customer_name.village",
    "fieldname": "village",
    "fieldtype": "Data",
-   "label": "Village"
+   "label": "Village",
+   "read_only": 1
   },
   {
    "fetch_from": "customer_name.center_name",
    "fieldname": "center_name",
    "fieldtype": "Link",
    "label": "Center Name",
-   "options": "Warehouse"
+   "options": "Warehouse",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-01-07 16:28:36.998331",
+ "modified": "2025-05-12 13:36:57.048644",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Post Sales Tracker",
