@@ -75,20 +75,18 @@ def backfill_post_sales_tracker():
 
     frappe.db.commit()
 
-
 @frappe.whitelist()
-def generate_post_sales_tracker(sales_invoice_name):
+def generate_post_sales_tracker(doc, method):
     settings = frappe.get_single("Post Sales Tracker Settings")
+
     if getattr(settings, "enable_post_sales_tracker_generation", "Yes") == "No":
-        msg = "Post Sales Tracker generation is disabled in settings."
-        logger.info(msg)
-        frappe.msgprint(msg)
-        return msg
+        logger.info("Post Sales Tracker generation is disabled in settings.")
+        return
 
     profit_percentage = get_profit_percentage()
     logger.info(f"Using profit percentage: {profit_percentage}")
 
-    current_invoice = frappe.get_doc("Sales Invoice", sales_invoice_name)
+    current_invoice = doc
 
     previous_invoice = frappe.get_all(
         "Sales Invoice",
@@ -103,24 +101,16 @@ def generate_post_sales_tracker(sales_invoice_name):
     )
 
     if not previous_invoice:
-        msg = f"No previous invoice found for '{current_invoice.customer}' before {current_invoice.posting_date}"
-        logger.info(msg)
-        frappe.msgprint(msg)
-        return msg
+        logger.info(f"No previous invoice found for '{current_invoice.customer}' before {current_invoice.posting_date}")
+        return
 
     previous = previous_invoice[0]
     if frappe.db.exists("Post Sales Tracker", {"sales_invoice": previous["name"]}):
-        msg = f"Tracker already exists for invoice '{previous['name']}'"
-        logger.info(msg)
-        frappe.msgprint(msg)
-        return msg
+        logger.info(f"Tracker already exists for invoice '{previous['name']}'")
+        return
 
     previous_doc = frappe.get_doc("Sales Invoice", previous["name"])
     tracker = create_post_sales_tracker(previous_doc, current_invoice.customer, current_invoice.posting_date, profit_percentage)
 
-    msg = f"[Auto] Created tracker for previous invoice '{previous['name']}' (Customer: {current_invoice.customer})"
-    logger.info(msg)
-    frappe.msgprint(msg)
-
-    frappe.db.commit()
-    return msg
+    logger.info(f"[Auto] Created tracker for previous invoice '{previous['name']}' (Customer: {current_invoice.customer})")
+    frappe.alert("Created tracker for previous invoice '{previous['name']}' (Customer: {current_invoice.customer})")
