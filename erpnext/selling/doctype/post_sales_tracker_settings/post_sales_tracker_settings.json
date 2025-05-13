@@ -1,0 +1,77 @@
+{
+    "actions": [],
+    "allow_rename": 1,
+    "creation": "2025-05-12 16:18:09.823380",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+     "profit_percentage",
+     "enabled",
+     "column_break_nock",
+     "enable_post_sales_tracker_generation",
+     "generate_post_sales_tracker"
+    ],
+    "fields": [
+     {
+      "default": "15",
+      "fieldname": "profit_percentage",
+      "fieldtype": "Float",
+      "label": "Profit Percentage"
+     },
+     {
+      "default": "0",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enable Profit Percentage For Legacy Data"
+     },
+     {
+      "default": "Yes",
+      "fieldname": "enable_post_sales_tracker_generation",
+      "fieldtype": "Select",
+      "label": "Enable Post Sales Tracker Generation",
+      "options": "Yes\nNo"
+     },
+     {
+      "fieldname": "generate_post_sales_tracker",
+      "fieldtype": "Button",
+      "label": "Generate Post Sales Tracker "
+     },
+     {
+      "fieldname": "column_break_nock",
+      "fieldtype": "Column Break"
+     }
+    ],
+    "index_web_pages_for_search": 1,
+    "issingle": 1,
+    "links": [],
+    "modified": "2025-05-12 17:01:32.645369",
+    "modified_by": "Administrator",
+    "module": "Selling",
+    "name": "Post Sales Tracker Settings",
+    "owner": "Administrator",
+    "permissions": [
+     {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+     },
+     {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "Administrator",
+      "share": 1,
+      "write": 1
+     }
+    ],
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "states": []
+   }
