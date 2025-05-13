@@ -206,6 +206,19 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends e
 		doc.items.forEach((row) => {
 			if(row.delivery_note) frappe.model.clear_doc("Delivery Note", row.delivery_note)
 		});
+		// make a api call to create post sale tracker entry
+		frappe.call({
+			method: "erpnext.autogenerate_post_sales_tracker.OnSubmitSalesInvoiceCreatePostSalesTrackerEntry",
+			args: {
+				"doc_name": doc.name,
+			},
+			callback: function(r) {
+				if (r.message) {
+					console.log(r.message);
+					frappe.msgprint(__(r.message));	
+				}		
+			}
+			})
 	}
 
 	set_default_print_format() {
