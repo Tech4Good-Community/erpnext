@@ -10,7 +10,7 @@
    "label": "Individual Contribution - Purchase Values by Unnat Didi"
   }
  ],
- "content": "[{\"id\":\"wpoahsuP-o\",\"type\":\"card\",\"data\":{\"card_name\":\"Point of Sale\",\"col\":4}},{\"id\":\"pPXLovPHRZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer and Sales Details\",\"col\":4}},{\"id\":\"0p9PZA6_iB\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock Details\",\"col\":4}},{\"id\":\"6O0dYBerMB\",\"type\":\"card\",\"data\":{\"card_name\":\"Post Sales Details\",\"col\":4}},{\"id\":\"IP3JQFcF1r\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"98KjakhX0n\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b><span class=\\\"h3\\\">Reports and Dashboards</span></b></span>\",\"col\":12}},{\"id\":\"Tl5tWL1wjb\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"WdaIyCX7W4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Post Sales Report\",\"col\":6}},{\"id\":\"w3HpeNo82D\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Post Sales Mean Self Income And Profit Report\",\"col\":5}},{\"id\":\"cziX_IGywz\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer Visit Frequency\",\"col\":6}},{\"id\":\"Eo1NrVdn1s\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnat Didi Profile Dashboard\",\"col\":5}},{\"id\":\"q3n8SKCnVP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnat Didi Post Sales Dashboard\",\"col\":6}},{\"id\":\"yOoz1NUoAR\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Total Sales Value by Unnat Didis\",\"col\":12}},{\"id\":\"Ifh981_omv\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Individual Contribution - Purchase Values by Unnat Didi\",\"col\":12}}]",
+ "content": "[{\"id\":\"sax3atVxwY\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">IMAGO Workspace</span>\",\"col\":12}},{\"id\":\"wpoahsuP-o\",\"type\":\"card\",\"data\":{\"card_name\":\"Point of Sale\",\"col\":4}},{\"id\":\"pPXLovPHRZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer and Sales Details\",\"col\":4}},{\"id\":\"0p9PZA6_iB\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock Details\",\"col\":4}},{\"id\":\"6O0dYBerMB\",\"type\":\"card\",\"data\":{\"card_name\":\"Post Sales Details\",\"col\":4}},{\"id\":\"xm1DfrXgf_\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"pwaWHkDzU-\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h3\\\">Reports and Dashboards</span>\",\"col\":12}},{\"id\":\"1jDJi8wZr3\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"SKabtztTY4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Post Sales Report\",\"col\":6}},{\"id\":\"9BO5D47T8W\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Post Sales Mean Self Income And Profit Report\",\"col\":6}},{\"id\":\"k04nNY3eI3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer Visit Frequency\",\"col\":6}},{\"id\":\"Eo1NrVdn1s\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnat Didi Profile Dashboard\",\"col\":6}},{\"id\":\"q3n8SKCnVP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Unnat Didi Post Sales Dashboard\",\"col\":6}},{\"id\":\"yOoz1NUoAR\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Total Sales Value by Unnat Didis\",\"col\":12}},{\"id\":\"Ifh981_omv\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Individual Contribution - Purchase Values by Unnat Didi\",\"col\":12}}]",
  "creation": "2024-05-14 13:51:47.476561",
  "custom_blocks": [],
  "docstatus": 0,
@@ -202,8 +202,8 @@
    "type": "Link"
   }
  ],
- "modified": "2025-01-07 15:57:29.786327",
- "modified_by": "hello@tech4goodcommunity.com",
+ "modified": "2025-05-14 17:59:14.151620",
+ "modified_by": "Administrator",
  "module": "Accounts",
  "name": "IMAGO Workspace",
  "number_cards": [],
@@ -217,16 +217,17 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Post Sales Mean Self Income And Profit Report",
-   "link_to": "Post Sales Mean Self Income and Profit Report",
-   "type": "Report"
+   "label": "Unnat Didi Profile Dashboard",
+   "link_to": "Unnat Didi Profile Dashboard",
+   "type": "Dashboard"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Unnat Didi Profile Dashboard",
-   "link_to": "Unnat Didi Profile Dashboard",
-   "type": "Dashboard"
+   "label": "Customer Visit Frequency",
+   "link_to": "Customer Visit Frequency",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
   },
   {
    "color": "Grey",
@@ -238,15 +239,17 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Post Sales Report",
-   "link_to": "Post Sales Report",
+   "label": "Post Sales Mean Self Income And Profit Report",
+   "link_to": "Post Sales Mean Self Income and Profit Report",
+   "report_ref_doctype": "Post Sales Tracker",
    "type": "Report"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Customer Visit Frequency",
-   "link_to": "Customer Visit Frequency",
+   "label": "Post Sales Report",
+   "link_to": "Post Sales Report",
+   "report_ref_doctype": "Post Sales Tracker",
    "type": "Report"
   }
  ],

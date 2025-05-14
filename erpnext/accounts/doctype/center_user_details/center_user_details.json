@@ -47,7 +47,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-01-07 16:20:39.203384",
+ "modified": "2025-05-14 18:00:05.943054",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Center User Details",
@@ -74,8 +74,21 @@
    "report": 1,
    "role": "Center User",
    "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
