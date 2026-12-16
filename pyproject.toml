@@ -27,6 +27,10 @@ dependencies = [
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
+# The Frappe this branch runs on. bench and the image build refuse any other major version.
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0-dev,<17.0.0-dev"
+
 [tool.black]
 line-length = 99
 

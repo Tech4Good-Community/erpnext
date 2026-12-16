@@ -1,3 +1,16 @@
+> **This branch: `JH_dashboard_production`, for Frappe version 16.**
+>
+> It is the IMAGO Jharkhand production branch of this ERPNext fork.
+>
+> | | |
+> |---|---|
+> | Frappe | version 16 (built with Frappe `v16.35.0`, Python 3.14) |
+> | ERPNext version label | `16.0.0-dev` |
+> | Does not install on | Frappe 15. For Frappe 15 use the branch `JH_dashboard`. |
+>
+> ERPNext installs only when its major version equals Frappe's, so one branch cannot serve
+> both. `pyproject.toml` states the same requirement under `[tool.bench.frappe-dependencies]`.
+
 <div align="center">
     <a href="https://erpnext.com">
         <img src="https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/erpnext-logo.png" height="128">
