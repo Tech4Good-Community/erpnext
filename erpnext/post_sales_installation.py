@@ -73,3 +73,31 @@ def setup_center_user_permissions():
 
     frappe.db.commit()
     print("Permissions for Center User role have been set up.")
+
+
+def move_home_pages_to_desk():
+    """Frappe 16 serves the desk at /desk; before that it was /app.
+
+    A browser that asks for /app/... is redirected, but a home page stored on a role is used
+    as it is. With "/app/point-of-sale" on the Center User role, logging in ended on
+    "Page not found". Stored home pages that still point at /app are moved to /desk, on every
+    migrate, so a restored backup of an older site is corrected too.
+    """
+    if int(frappe.__version__.split(".")[0]) < 16:
+        return
+
+    changed = False
+    for role in frappe.get_all("Role", filters={"home_page": ["like", "%app%"]}, fields=["name", "home_page"]):
+        old = (role.home_page or "").strip()
+        path = old.lstrip("/")
+        if path != "app" and not path.startswith("app/"):
+            continue
+        new = "/desk" + path[len("app"):]
+        frappe.db.set_value("Role", role.name, "home_page", new)
+        changed = True
+        print(f"Home page of role {role.name}: {old} -> {new}")
+
+    if changed:
+        frappe.db.commit()
+        frappe.clear_cache()
+
