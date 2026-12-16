@@ -25,7 +25,6 @@ def after_install():
 	create_print_setting_custom_fields()
 	add_all_roles_to("Administrator")
 	create_default_success_action()
-	create_default_energy_point_rules()
 	create_incoterms()
 	create_default_role_profiles()
 	add_company_to_session_defaults()
